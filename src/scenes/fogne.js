@@ -3,20 +3,26 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
-    crea_luce, aggiorna_luce, crea_fogne, crea_acqua, crea_acqua2 } from "../livello.js";
+    crea_luce, aggiorna_luce, crea_fogne, crea_acqua, crea_acqua2, crea_item } from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 
 const X_CASSA = [2140, 4600];
 const Y_CASSA = [810, 55];
 
-const X_ACQUA = [200, 400];
-const Y_ACQUA = [200, 200];
+const X_PIUMA = [2000, 4970, 2500, 1520];
+const Y_PIUMA = [100, -200, 450, 535];
 
-const X_ACQUA2 = [300];
-const Y_ACQUA2 = [200];
+const X_ITEM = [4850];
+const Y_ITEM = [525];
 
-const X_CASSAFISSA = [4960, 1140];
+const X_ACQUA = [1350, 1700];
+const Y_ACQUA = [244, 244];
+
+const X_ACQUA2 = [1525, 3100];
+const Y_ACQUA2 = [244, 244];
+
+const X_CASSAFISSA = [4960, 1840];
 const Y_CASSAFISSA = [-20, 55];
 
 const X_PIANO = [4750, 1700, 2800];
@@ -54,6 +60,8 @@ function preload(s) {
     crea_luce(s);
     crea_acqua(s, X_ACQUA, Y_ACQUA);
     crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
+    crea_piuma(s, X_PIUMA, Y_PIUMA);
+    crea_item(s, X_ITEM, Y_ITEM);
 }
 
 function update(s) {

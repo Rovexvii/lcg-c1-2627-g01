@@ -109,6 +109,7 @@ export let img_cantiere;
 export let img_luce;
 export let img_fogne;
 export let img_goccia;
+export let img_piuma;
 export let img_acqua;
 export let ss_morte;
 export let ss_acqua;
@@ -125,7 +126,7 @@ export function crea_piuma(s, x_piuma, y_piuma) {
     piuma = [];
 
     for (let i = 0; i < x_piuma.length; i++) {
-        let u = PP.shapes.rectangle_add(s, x_piuma[i], y_piuma[i], L_PIUMA, L_PIUMA, ROSSO, 1);
+        let u = PP.assets.image.add(s, img_piuma, x_piuma[i], y_piuma[i], 0.5, 0.5);
         piuma.push(u);
 
         PP.physics.add(s, u, PP.physics.type.STATIC);
@@ -134,8 +135,7 @@ export function crea_piuma(s, x_piuma, y_piuma) {
 }
 
 function raccogli_piuma(s, morte, piuma) {
-    piuma.visibility.alpha = 0;
-    /*PP.assets.destroy(piuma);*/
+    PP.assets.destroy(piuma);
 }
 
 export function crea_item(s, x_item, y_item) {
@@ -485,6 +485,7 @@ export function carica_livellocantiere(s) {
     img_pedanamobile = PP.assets.image.load (s, "assets/images/Pedana_mobile2.png");
     img_piattaformacadente = PP.assets.image.load (s, "assets/images/ruggine.png");
     img_cantiere = PP.assets.image.load (s, "assets/images/sfondo_cantiere.png");
+    img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
 }
 
 export function carica_livellofogne(s) {
@@ -494,12 +495,13 @@ export function carica_livellofogne(s) {
     img_luce = PP.assets.image.load(s, "assets/images/immagine_luce.png")
     img_goccia = PP.assets.image.load(s, "assets/images/Goccia.png");
     ss_acqua = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia.png", L_ACQUA, A_ACQUA);
+    img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
 }
 
 export function crea_camera(s) {
-    PP.physics.set_world_bounds(s, 0, Y_TERRENO - A_CANTIERE, L_LIVELLO, A_CANTIERE + A_TERRENO);
-    PP.camera.set_bounds(s, 0, Y_TERRENO - A_CANTIERE, L_LIVELLO, A_CANTIERE + A_TERRENO);
-    PP.camera.start_follow(s, morte, 0, 0);
+    PP.physics.set_world_bounds(s, 0, Y_TERRENO - A_CANTIERE, L_LIVELLO, A_CANTIERE + A_TERRENO );
+    PP.camera.set_bounds(s, 0, Y_TERRENO - A_CANTIERE, L_LIVELLO, A_CANTIERE + A_TERRENO + SPAZIO_SOTTO);
+    PP.camera.start_follow(s, morte, 0, 100);
     /*
     PP.camera.set_deadzone(s, 0, 300);*/
 }
