@@ -1,8 +1,9 @@
 import { morte, crea_morte, muovi_morte, animazione, anima_morte, frena, carica_morte, ss_morte } from "../morte.js";
-import { Y_TERRENO, terreno, cassa, crea_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
+import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
-    crea_piattaformamobilex, muovi_piattaformax, carica_livello,
+    crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma} from "../livello.js";
+import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, ];
 const Y_PIATTAFORMA = [280, 120];
@@ -13,11 +14,18 @@ const Y_PIANO = [];
 const X_CASSA = [2230];
 const Y_CASSA = [-265];
 
+const X_TERRENO = [1000];
+const Y_TERRENI = [892  ];
+const L_TERRENO = [4000];
+
 const X_CASSAFISSA = [3130];
 const Y_CASSAFISSA = [-345];
 
-const X_PIUMA = [9000, 6000];
+const X_PIUMA = [400, 1000];
 const Y_PIUMA = [485, 485];
+
+const X_ITEM = [600];
+const Y_ITEM = [525];
 
 const X_PIATTAFORMAMOBILE = [2200];
 const Y_PIATTAFORMAMOBILE = [-300];
@@ -31,14 +39,15 @@ const Y_PIATTAFORMACADENTE = [500, 550];
 const FPS_FISICA = 300;
 
 function preload(s) {
-    carica_livello(s);
+    carica_livellocantiere(s);
     carica_morte(s);
 }
 
  function create(s) {
-    crea_terreno(s); 
+    crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_cantiere(s);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
+    crea_collisione_terreno(s);
     crea_camera(s);
     muro_sx(s);
     muro_dx(s);
@@ -55,6 +64,7 @@ function preload(s) {
     crea_piattaformamobilex(s, X_PIATTAFORMAMOBILEX, Y_PIATTAFORMAMOBILEX);
     crea_piattaformacadente(s, X_PIATTAFORMACADENTE, Y_PIATTAFORMACADENTE);
     crea_piuma(s, X_PIUMA, Y_PIUMA);
+    crea_item(s, X_ITEM, Y_ITEM);
     
 }
 
@@ -63,7 +73,8 @@ function update(s) {
     muovi_piattaforma(s);
     muovi_piattaformax(s);
     anima_morte();
-    muovi_piattaformacadente(s)
+    muovi_piattaformacadente(s);
+    aggiorna_partita(s);
 }
 
 

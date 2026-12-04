@@ -25,11 +25,11 @@ export function carica_morte(s) {
 export function crea_morte(s, ss_morte, terreno, Y_TERRENO) {
     morte = PP.assets.sprite.add(s, ss_morte, X_MORTE, Y_TERRENO - A_MORTE / 2, 0.5, 0.5);
     PP.physics.add(s, morte, PP.physics.type.DYNAMIC);
-    PP.physics.add_collider(s, morte, terreno);
+    PP.physics.set_collide_world_bounds(morte, true);
 
     PP.assets.sprite.animation_add (morte, "fermo", 0, 0, 1, 0);
     PP.assets.sprite.animation_add (morte, "camminata", 1, 9, 9, -1);
-    PP.assets.sprite.animation_add (morte, "salto", 10, 16, 7, 0);
+    PP.assets.sprite.animation_add (morte, "salto", 12 , 14 , 7, 0);
 }
 
 export function anima_morte () {
