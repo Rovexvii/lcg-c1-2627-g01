@@ -21,7 +21,7 @@ const L_TERRENO = [4000];
 const X_CASSAFISSA = [3130];
 const Y_CASSAFISSA = [-345];
 
-const X_PIUMA = [400, 1000];
+const X_PIUMA = [399, 1000];
 const Y_PIUMA = [485, 485];
 
 const X_ITEM = [600];
