@@ -1,3 +1,5 @@
+import { Y_TERRENO } from "./livello.js";
+
 const NERO = "0x000000";
 
 const X_MORTE = 200;
@@ -30,6 +32,14 @@ export function crea_morte(s, ss_morte, terreno, Y_TERRENO) {
     PP.assets.sprite.animation_add (morte, "fermo", 0, 0, 1, 0);
     PP.assets.sprite.animation_add (morte, "camminata", 1, 9, 9, -1);
     PP.assets.sprite.animation_add (morte, "salto", 12 , 14 , 7, 0);
+}
+
+export function respawn(s, morte) {
+    morte.geometry.x = X_MORTE;
+    morte.geometry.y = Y_TERRENO - A_MORTE / 2;
+
+    PP.physics.set_velocity_x(morte, 0);
+    PP.physics.set_velocity_y(morte, 0);
 }
 
 export function anima_morte () {

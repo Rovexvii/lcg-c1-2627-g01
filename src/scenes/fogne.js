@@ -16,11 +16,11 @@ const Y_PIUMA = [100, -200, 450, 535];
 const X_ITEM = [4850];
 const Y_ITEM = [525];
 
-const X_ACQUA = [1350, 1700];
-const Y_ACQUA = [244, 244];
+const X_ACQUA = [1350, 1700, 3100];
+const Y_ACQUA = [244, 244, 244];
 
-const X_ACQUA2 = [1525, 3100];
-const Y_ACQUA2 = [244, 244];
+const X_ACQUA2 = [1525];
+const Y_ACQUA2 = [244];
 
 const X_GOCCIA = [1348, 1698, 1523, 3098];
 const Y_GOCCIA = [260, 260, 260, 260];
@@ -50,9 +50,10 @@ function preload(s) {
 }
 
  function create(s) {
+    crea_acqua(s, X_ACQUA, Y_ACQUA);
+    crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_goccia(s, X_GOCCIA, Y_GOCCIA);
     crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
-    crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
     crea_cassa(s, X_CASSA, Y_CASSA);
@@ -61,9 +62,8 @@ function preload(s) {
     crea_piano(s, X_PIANO, Y_PIANO);
     crea_pedana(s, X_PEDANA, Y_PEDANA);
     crea_cassafissa(s, X_CASSAFISSA, Y_CASSAFISSA);
-    crea_luce(s);
-    crea_acqua(s, X_ACQUA, Y_ACQUA);
     crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
+    crea_luce(s);
     crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
 }

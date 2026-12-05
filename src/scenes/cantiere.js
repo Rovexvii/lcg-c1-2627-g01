@@ -2,7 +2,7 @@ import { morte, crea_morte, muovi_morte, animazione, anima_morte, frena, carica_
 import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
-    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma} from "../livello.js";
+    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6];
@@ -10,6 +10,9 @@ const Y_PIATTAFORMA = [280, 120, -475];
 
 const X_PIANO = [];
 const Y_PIANO = [];
+
+const X_GRU = [250];
+const Y_GRU = [-1300];
 
 const X_CASSA = [2230];
 const Y_CASSA = [-265];
@@ -33,8 +36,8 @@ const Y_PIUMA = [485, 485];
 const X_ITEM = [600];
 const Y_ITEM = [525];
 
-const X_PIATTAFORMAMOBILE = [2200, 700];
-const Y_PIATTAFORMAMOBILE = [-300];
+const X_PIATTAFORMAMOBILE = [2200, 500, 100];
+const Y_PIATTAFORMAMOBILE = [-300, -550, -800];
 
 const X_PIATTAFORMAMOBILEX = [1700, 1500];
 const Y_PIATTAFORMAMOBILEX = [-50, -500];
@@ -60,13 +63,14 @@ function preload(s) {
     crea_piattaforma(s, X_PIATTAFORMA, Y_PIATTAFORMA);
     crea_muletto(s);
     crea_mulettoalto(s);
+    crea_piattaformamobile (s, X_PIATTAFORMAMOBILE, Y_PIATTAFORMAMOBILE);
     s.children.moveAbove(morte.ph_obj, mulettoalto.ph_obj);
     crea_piano(s, X_PIANO, Y_PIANO);
     /*
     crea_cassa(s, X_CASSA, Y_CASSA);
     crea_cassafissa(s, X_CASSAFISSA, Y_CASSAFISSA); */
-    crea_piattaformamobile (s, X_PIATTAFORMAMOBILE, Y_PIATTAFORMAMOBILE);
     PP.game.set_physics_fps(s, FPS_FISICA);
+    crea_gru(s, X_GRU, Y_GRU);
     crea_piattaformamobilex(s, X_PIATTAFORMAMOBILEX, Y_PIATTAFORMAMOBILEX);
     crea_piattaformacadente(s, X_PIATTAFORMACADENTE, Y_PIATTAFORMACADENTE);
     crea_piuma(s, X_PIUMA, Y_PIUMA);

@@ -1,4 +1,4 @@
-import { morte } from "./morte.js";
+import { morte, respawn } from "./morte.js";
 import { nuovo_livello, aggiorna_partita } from "./partita.js";
 
 export const Y_TERRENO = 592;
@@ -7,7 +7,7 @@ const ROSSO = "0xFF0000";
 const GIALLO = "0xFFFF00";
 const BLU = "0x0000FF";
 
-const VEL_PIATTAFORMA = [120, 90];
+const VEL_PIATTAFORMA = [120, 60, 120];
 const VEL_PIATTAFORMAX = [150, 100];
 const ESCURSIONE = 130;
 const ESCURSIONEX = 200;
@@ -53,8 +53,9 @@ const L_ACQUA = 63;
 
 const A_GOCCIA = 14;
 const VEL_GOCCIA = 90;
-const TEMPO_GOCCIA = 2000;
 
+const RITARDO_GOCCIA = 1250;
+const CICLO_ACQUA = 2000;
 
 const A_CASSAFISSA = 240;
 const L_CASSAFISSA = 80;
@@ -77,6 +78,7 @@ export let murosx;
 export let murodx;
 export let piattaforma;
 export let muletto;
+export let gru;
 export let piano;
 export let cassafissa;
 export let piattaformamobile;
@@ -89,6 +91,8 @@ export let piuma;
 export let pedana;
 export let luce;
 export let fogne;
+export let tempo_inizio_acqua;
+let goccia_attiva;
 
 export let goccia;
 export let posizione_goccia;
@@ -117,6 +121,7 @@ export let img_luce;
 export let img_fogne;
 export let img_goccia;
 export let img_piuma;
+export let img_gru;
 export let img_acqua;
 export let ss_morte;
 export let ss_acqua;
@@ -179,6 +184,15 @@ export function crea_collisione_terreno(s) {
     }
 }
 
+export function crea_gru(s, x_gru, y_gru) {
+    gru = PP.assets.image.add(s, img_gru, x_gru[0], y_gru[0], 0.5, 0.5);
+
+    gru.geometry.scale_x = 2.5;
+    gru.geometry.scale_y = 2.5;
+
+    PP.physics.add(s, gru, PP.physics.type.STATIC);
+}
+
 export function crea_muletto(s) {
     muletto = PP.assets.image.add(s, img_ruspa, 2218, Y_TERRENO - A_MULETTO / 2, 0.5, 0.5);
     PP.physics.add(s, muletto, PP.physics.type.STATIC);
@@ -206,7 +220,6 @@ export function muro_sx(s, x_murosx, y_murosx) {
         PP.physics.add(s, murosx[i], PP.physics.type.STATIC);
         PP.physics.add_collider(s, morte, murosx[i]);
     }
-
 }
 
 export function muro_dx(s, x_murodx, y_murodx) {
@@ -462,40 +475,67 @@ export function crea_goccia(s, x_goccia, y_goccia) {
     goccia = [];
     posizione_goccia = [];
     tempo_goccia = [];
+    goccia_attiva = [];
+
     for (let i = 0; i < x_goccia.length; i++) {
         let g = PP.assets.image.add(s, img_goccia, x_goccia[i], y_goccia[i], 0.5, 0.5);
+
+        PP.physics.add(s, g, PP.physics.type.DYNAMIC);
+        PP.physics.set_allow_gravity(g, false);
+        PP.physics.add_overlap_f(s, morte, g, colpisci_goccia);
+
         goccia.push(g);
         posizione_goccia.push(y_goccia[i]);
-        tempo_goccia.push(0);
+        tempo_goccia.push(tempo_inizio_acqua + RITARDO_GOCCIA);
+        goccia_attiva.push(false);
+
+        g.visibility.alpha = 0;
     }
+}
+
+function colpisci_goccia(s, morte, g) {
+    respawn(s, morte);
 }
 
 export function muovi_goccia(s) {
     let tempo_attuale = PP.timers.get_time(s);
+
     for (let i = 0; i < goccia.length; i++) {
         let g = goccia[i];
-        if (tempo_goccia[i] === 0) {
-            g.geometry.y += VEL_GOCCIA / 60;
-            if (g.geometry.y > Y_TERRENO + A_GOCCIA) {
-                tempo_goccia[i] = tempo_attuale;
-            }
-        } else if (tempo_attuale - tempo_goccia[i] >= TEMPO_GOCCIA) {
+
+        if (goccia_attiva[i] === false &&
+            tempo_attuale >= tempo_goccia[i]) {
+
             g.geometry.y = posizione_goccia[i];
-            tempo_goccia[i] = 0;
+            g.visibility.alpha = 1;
+            goccia_attiva[i] = true;
+
+            tempo_goccia[i] += CICLO_ACQUA;
+        }
+
+        if (goccia_attiva[i] === true) {
+            g.geometry.y += VEL_GOCCIA / 60;
+
+            if (g.geometry.y > Y_TERRENO + 200) {
+                g.visibility.alpha = 0;
+                goccia_attiva[i] = false;
+            }
         }
     }
 }
 
 export function crea_acqua(s, x_acqua, y_acqua) {
-    acqua = []
-     for (let i = 0; i < x_acqua.length; i++) {
+    acqua = [];
+
+    for (let i = 0; i < x_acqua.length; i++) {
         let q = PP.assets.sprite.add(s, ss_acqua, x_acqua[i], y_acqua[i], 0.5, 0.5);
         acqua.push(q);
-    
 
-    PP.assets.sprite.animation_add(q, "movimento", 0, 7, 3, -1);
-    PP.assets.sprite.animation_play(q, "movimento");
+        PP.assets.sprite.animation_add(q, "movimento", 0, 7, 4, -1);
+        PP.assets.sprite.animation_play(q, "movimento");
     }
+
+    tempo_inizio_acqua = PP.timers.get_time(s);
 }
 
 export function crea_acqua2(s, x_acqua, y_acqua) {
@@ -503,7 +543,7 @@ export function crea_acqua2(s, x_acqua, y_acqua) {
      for (let i = 0; i < x_acqua.length; i++) {
         let q = PP.assets.sprite.add(s, ss_acqua, x_acqua[i], y_acqua[i], 0.5, 0.5);
         acqua.push(q);
-    
+     
 
     PP.assets.sprite.animation_add(q, "movimento", 3, 4, 3, -1);
     PP.assets.sprite.animation_play(q, "movimento");
@@ -521,6 +561,7 @@ export function carica_livellocantiere(s) {
     img_piattaformacadente = PP.assets.image.load (s, "assets/images/ruggine.png");
     img_cantiere = PP.assets.image.load (s, "assets/images/sfondo_cantiere.png");
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
+    img_gru = PP.assets.image.load(s, "assets/images/gru.png");
 }
 
 export function carica_livellofogne(s) {
