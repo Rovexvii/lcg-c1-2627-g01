@@ -1,18 +1,24 @@
 import { morte, crea_morte, muovi_morte, animazione, anima_morte, frena, carica_morte, ss_morte } from "../morte.js";
 import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
-    crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item,
+    crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
-const X_PIATTAFORMA = [1700, 1200, ];
-const Y_PIATTAFORMA = [280, 120];
+const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6];
+const Y_PIATTAFORMA = [280, 120, -475];
 
 const X_PIANO = [];
 const Y_PIANO = [];
 
 const X_CASSA = [2230];
 const Y_CASSA = [-265];
+
+const X_MUROSX = [L_CANTIERE * 0.6, L_CANTIERE * 0.6, L_CANTIERE * 0.6,];
+const Y_MUROSX = [150, -250, -950];
+
+const X_MURODX = [L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6];
+const Y_MURODX = [392, -8, -408, -808];
 
 const X_TERRENO = [1000];
 const Y_TERRENI = [892  ];
@@ -27,7 +33,7 @@ const Y_PIUMA = [485, 485];
 const X_ITEM = [600];
 const Y_ITEM = [525];
 
-const X_PIATTAFORMAMOBILE = [2200];
+const X_PIATTAFORMAMOBILE = [2200, 700];
 const Y_PIATTAFORMAMOBILE = [-300];
 
 const X_PIATTAFORMAMOBILEX = [1700, 1500];
@@ -49,8 +55,8 @@ function preload(s) {
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
-    muro_sx(s);
-    muro_dx(s);
+    muro_sx(s, X_MUROSX, Y_MUROSX);
+    muro_dx(s, X_MURODX, Y_MURODX);
     crea_piattaforma(s, X_PIATTAFORMA, Y_PIATTAFORMA);
     crea_muletto(s);
     crea_mulettoalto(s);

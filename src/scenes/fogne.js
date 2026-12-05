@@ -3,7 +3,7 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
-    crea_luce, aggiorna_luce, crea_fogne, crea_acqua, crea_acqua2, crea_item } from "../livello.js";
+    crea_luce, aggiorna_luce, crea_acqua, crea_acqua2, crea_item, crea_goccia, muovi_goccia } from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 
@@ -21,6 +21,9 @@ const Y_ACQUA = [244, 244];
 
 const X_ACQUA2 = [1525, 3100];
 const Y_ACQUA2 = [244, 244];
+
+const X_GOCCIA = [1348, 1698, 1523, 3098];
+const Y_GOCCIA = [260, 260, 260, 260];
 
 const X_CASSAFISSA = [4960, 1840];
 const Y_CASSAFISSA = [-20, 55];
@@ -47,6 +50,7 @@ function preload(s) {
 }
 
  function create(s) {
+    crea_goccia(s, X_GOCCIA, Y_GOCCIA);
     crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_collisione_terreno(s);
@@ -70,6 +74,7 @@ function update(s) {
     muovi_piattaforma(s);
     anima_morte();
     aggiorna_luce();
+    muovi_goccia(s);
     aggiorna_partita(s);
 }
 

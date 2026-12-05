@@ -29,10 +29,10 @@ const A_LIVELLO = 500;
 
 const ALTEZZA = 720;
 const LARGHEZZA = 1280;
-const L_CANTIERE = 1500;
-const A_CANTIERE = 2250;
+export const L_CANTIERE = 1500;
+export const A_CANTIERE = 2250;
 
-const A_MURO = 2570;
+const A_MURO = 400;
 const L_MURO = 60;
 
 const A_MULETTO = 180;
@@ -50,6 +50,10 @@ const L_CASSA = 80;
 
 const A_ACQUA = 76;
 const L_ACQUA = 63;
+
+const A_GOCCIA = 14;
+const VEL_GOCCIA = 90;
+const TEMPO_GOCCIA = 2000;
 
 
 const A_CASSAFISSA = 240;
@@ -85,10 +89,13 @@ export let piuma;
 export let pedana;
 export let luce;
 export let fogne;
+
 export let goccia;
+export let posizione_goccia;
+export let tempo_goccia;
+
 export let acqua;
 export let item;
-
 
 export let caduta_attivata;
 export let tempo_attivazione;
@@ -181,7 +188,7 @@ export function crea_muletto(s) {
 export function crea_mulettoalto(s) {
     mulettoalto = PP.assets.image.add(s, img_ruspaalto, 2220, Y_TERRENO - A_MULETTO / 2 - MULETTO_SOPRA, 0.5, 0.5);
     PP.physics.add(s, mulettoalto, PP.physics.type.STATIC);
-    PP.physics.add_collider(s, murodx, mulettoalto);
+    PP.physics.add_collider(s, murodx[0], mulettoalto);
 }
 
 export function crea_cantiere(s) {
@@ -189,16 +196,29 @@ export function crea_cantiere(s) {
 }
 
 
-export function muro_sx(s) {
-    murosx = PP. shapes.rectangle_add(s, L_CANTIERE * 0.6, Y_TERRENO - A_CANTIERE / 1.5, L_MURO, A_MURO, ROSSO, 1);
-    PP.physics.add(s, murosx, PP.physics.type.STATIC);
-    PP.physics.add_collider(s, morte, murosx);
+export function muro_sx(s, x_murosx, y_murosx) {
+    murosx = [];
+    for (let i = 0; i < x_murosx.length; i++) {
+        let r = PP. shapes.rectangle_add(s, x_murosx[i], y_murosx[i], L_MURO, A_MURO, ROSSO, 1);
+        murosx.push(r);
+    }
+    for (let i = 0; i < murosx.length; i++) {
+        PP.physics.add(s, murosx[i], PP.physics.type.STATIC);
+        PP.physics.add_collider(s, morte, murosx[i]);
+    }
+
 }
 
-export function muro_dx(s) {
-    murodx = PP. shapes.rectangle_add(s, L_CANTIERE * 1.6, Y_TERRENO - A_CANTIERE / 1.5, L_MURO, A_MURO + 430, ROSSO, 1);
-    PP.physics.add(s, murodx, PP.physics.type.STATIC);
-    PP.physics.add_collider(s, morte, murodx);
+export function muro_dx(s, x_murodx, y_murodx) {
+    murodx = [];
+    for (let i = 0; i < x_murodx.length; i++) {
+        let f = PP. shapes.rectangle_add(s, x_murodx[i], y_murodx[i], L_MURO, A_MURO, ROSSO, 1);
+        murodx.push(f);
+    }
+    for (let i = 0; i < murodx.length; i++) {
+        PP.physics.add(s, murodx[i], PP.physics.type.STATIC);
+        PP.physics.add_collider(s, morte, murodx[i]);
+    }
 }
 
 export function crea_piattaforma(s, x_piattaforma, y_piattaforma) {
@@ -439,14 +459,29 @@ export function aggiorna_luce() {
 }
 
 export function crea_goccia(s, x_goccia, y_goccia) {
-    goccia = PP.assets.image.add(s, img_goccia, x_goccia, y_goccia, 0.5, 0.5);
+    goccia = [];
+    posizione_goccia = [];
+    tempo_goccia = [];
+    for (let i = 0; i < x_goccia.length; i++) {
+        let g = PP.assets.image.add(s, img_goccia, x_goccia[i], y_goccia[i], 0.5, 0.5);
+        goccia.push(g);
+        posizione_goccia.push(y_goccia[i]);
+        tempo_goccia.push(0);
+    }
 }
 
 export function muovi_goccia(s) {
+    let tempo_attuale = PP.timers.get_time(s);
     for (let i = 0; i < goccia.length; i++) {
         let g = goccia[i];
-        if (g.geometry.y > Y_TERRENO + A_GOCCIA) {
-            g.geometry.y = 0;
+        if (tempo_goccia[i] === 0) {
+            g.geometry.y += VEL_GOCCIA / 60;
+            if (g.geometry.y > Y_TERRENO + A_GOCCIA) {
+                tempo_goccia[i] = tempo_attuale;
+            }
+        } else if (tempo_attuale - tempo_goccia[i] >= TEMPO_GOCCIA) {
+            g.geometry.y = posizione_goccia[i];
+            tempo_goccia[i] = 0;
         }
     }
 }
@@ -458,7 +493,7 @@ export function crea_acqua(s, x_acqua, y_acqua) {
         acqua.push(q);
     
 
-    PP.assets.sprite.animation_add(q, "movimento", 0, 7, 4, -1);
+    PP.assets.sprite.animation_add(q, "movimento", 0, 7, 3, -1);
     PP.assets.sprite.animation_play(q, "movimento");
     }
 }
@@ -470,7 +505,7 @@ export function crea_acqua2(s, x_acqua, y_acqua) {
         acqua.push(q);
     
 
-    PP.assets.sprite.animation_add(q, "movimento", 3, 4, 4, -1);
+    PP.assets.sprite.animation_add(q, "movimento", 3, 4, 3, -1);
     PP.assets.sprite.animation_play(q, "movimento");
     }
 }
