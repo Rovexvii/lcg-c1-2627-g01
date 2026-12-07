@@ -28,19 +28,33 @@ function create(s) {
 }
 
 function crea_bottonecantiere(s) {
-  bottone_cantiere = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.5, L_BOTTONE, L_BOTTONE, BIANCO, 1);
+  bottone_cantiere = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.5, L_BOTTONE, L_BOTTONE, BIANCO, 0.5);
 
   PP.interactive.mouse.add(bottone_cantiere, "pointerdown", cantiere);
   PP.interactive.mouse.add(bottone_cantiere, "pointerover", evidenzia_cantiere);
   PP.interactive.mouse.add(bottone_cantiere, "pointerout", normale_cantiere);
+
+  normale_cantiere(s);
 }
 
 function crea_bottonebanca(s) {
-  bottone_banca = PP.shapes.rectangle_add(s, LARGHEZZA / 1.5, ALTEZZA / 2.8, L_BOTTONE, L_BOTTONE, BIANCO, 1);
+  bottone_banca = PP.shapes.rectangle_add(s, LARGHEZZA / 1.5, ALTEZZA / 2.8, L_BOTTONE, L_BOTTONE, BIANCO, 0.5);
 
   PP.interactive.mouse.add(bottone_banca, "pointerdown", banca);
   PP.interactive.mouse.add(bottone_banca, "pointerover", evidenzia_banca);
   PP.interactive.mouse.add(bottone_banca, "pointerout", normale_banca);
+
+  normale_banca(s);
+}
+
+function crea_bottonefogne(s) {
+  bottone_fogne = PP.shapes.rectangle_add(s, LARGHEZZA / 2.6, ALTEZZA / 2.5, L_BOTTONE, L_BOTTONE, BIANCO, 0.5);
+
+  PP.interactive.mouse.add(bottone_fogne, "pointerdown", fogne);
+  PP.interactive.mouse.add(bottone_fogne, "pointerover", evidenzia_fogne);
+  PP.interactive.mouse.add(bottone_fogne, "pointerout", normale_fogne);
+
+  normale_fogne(s);
 }
 
 function banca(s) {
@@ -48,19 +62,11 @@ function banca(s) {
 }
 
 function evidenzia_banca(s) {
-  PP.shapes.rectangle_change_color(bottone_banca, BLU);
+  bottone_banca.visibility.alpha = 1;
 }
 
 function normale_banca(s) {
-  PP.shapes.rectangle_change_color(bottone_banca, BIANCO);
-}
-
-function crea_bottonefogne(s) {
-  bottone_fogne = PP.shapes.rectangle_add(s, LARGHEZZA / 2.6, ALTEZZA / 2.5, L_BOTTONE, L_BOTTONE, BIANCO, 1);
-
-  PP.interactive.mouse.add(bottone_fogne, "pointerdown", fogne);
-  PP.interactive.mouse.add(bottone_fogne, "pointerover", evidenzia_fogne);
-  PP.interactive.mouse.add(bottone_fogne, "pointerout", normale_fogne);
+  bottone_banca.visibility.alpha = 0.5;
 }
 
 function fogne(s) {
@@ -68,11 +74,11 @@ function fogne(s) {
 }
 
 function evidenzia_fogne(s) {
-  PP.shapes.rectangle_change_color(bottone_fogne, BLU);
+  bottone_fogne.visibility.alpha = 1;
 }
 
 function normale_fogne(s) {
-  PP.shapes.rectangle_change_color(bottone_fogne, BIANCO);
+  bottone_fogne.visibility.alpha = 0.5;
 }
 
 function cantiere(s) {
@@ -80,11 +86,11 @@ function cantiere(s) {
 }
 
 function evidenzia_cantiere(s) {
-  PP.shapes.rectangle_change_color(bottone_cantiere, BLU);
+  bottone_cantiere.visibility.alpha = 1;
 }
 
 function normale_cantiere(s) {
-  PP.shapes.rectangle_change_color(bottone_cantiere, BIANCO);
+  bottone_cantiere.visibility.alpha = 0.5;
 }
 
 function update(s) {
