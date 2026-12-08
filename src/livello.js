@@ -57,7 +57,9 @@ const A_GOCCIA = 14;
 const VEL_GOCCIA = 90;
 
 const RITARDO_GOCCIA = 1250;
+const RITARDO_GOCCIA2 = 2250;
 const CICLO_ACQUA = 2000;
+const RITARDO_ACQUA2 = 1000;
 
 const A_CASSAFISSA = 240;
 const L_CASSAFISSA = 80;
@@ -94,16 +96,22 @@ export let pedana;
 export let luce;
 export let fogne;
 export let tempo_inizio_acqua;
-let goccia_attiva;
+
 export let png_c;
 export let png_f;
 
 export let goccia;
 export let posizione_goccia;
+let goccia_attiva;
 export let tempo_goccia;
+export let tempo_goccia2;
+export let goccia2;
+export let posizione_goccia2;
+let goccia2_attiva;
 
 export let acqua;
 export let acqua2;
+export let acqua2_avviata = false;
 export let item;
 
 export let caduta_attivata;
@@ -133,6 +141,7 @@ export let ss_acqua;
 export let ss_acqua2;
 export let img_png_cantiere;
 export let img_png_fogne;
+export let img_tubo;
 
 
 export function crea_layer(s, img) {
@@ -383,8 +392,7 @@ export function muovi_piattaformacadente(s) {
 export function crea_piano(s, x_piano, y_piano) {
     piano = [];
     for (let i = 0; i < x_piano.length; i++) {
-        let k = PP.shapes.rectangle_add(s, x_piano[i], y_piano[i], L_PIANO, A_PIANO, BLU, 1);
-        piano.push(k);
+        let k = PP.assets.tilesprite.add(s, img_tubo, x_piano[i] - L_PIANO / 2, y_piano[i] - A_PIANO / 2, L_PIANO, A_PIANO, 0, 0);        piano.push(k);
     }
     for (let i = 0; i < piano.length; i++) {
         PP.physics.add(s, piano[i], PP.physics.type.STATIC);
@@ -504,6 +512,31 @@ export function crea_goccia(s, x_goccia, y_goccia) {
     }
 }
 
+export function crea_goccia2(s, x_goccia, y_goccia) {
+    goccia2 = [];
+    posizione_goccia2 = [];
+    tempo_goccia2 = [];
+    goccia2_attiva = [];
+
+    for (let i = 0; i < x_goccia.length; i++) {
+        let h = PP.assets.image.add(s, img_goccia, x_goccia[i], y_goccia[i], 0.5, 0.5);
+
+        PP.physics.add(s, h, PP.physics.type.DYNAMIC);
+        PP.physics.set_allow_gravity(h, false);
+        PP.physics.add_overlap_f(s, morte, h, colpisci_goccia);
+
+        h.geometry.scale_x = 1.7;
+        h.geometry.scale_y = 1.7;
+
+        goccia2.push(h);
+        posizione_goccia2.push(y_goccia[i]);
+        tempo_goccia2.push(tempo_inizio_acqua + RITARDO_GOCCIA2);
+        goccia2_attiva.push(false);
+
+        h.visibility.alpha = 0;
+    }
+}
+
 function colpisci_goccia(s, morte, g) {
     respawn(s, morte);
 }
@@ -535,6 +568,34 @@ export function muovi_goccia(s) {
     }
 }
 
+export function muovi_goccia2(s) {
+    let tempo_attuale = PP.timers.get_time(s);
+
+    for (let i = 0; i < goccia2.length; i++) {
+        let h = goccia2[i];
+
+        if (goccia2_attiva[i] === false &&
+            tempo_attuale >= tempo_goccia2[i]) {
+
+            h.geometry.y = posizione_goccia2[i];
+            h.visibility.alpha = 1;
+            goccia2_attiva[i] = true;
+
+            tempo_goccia2[i] += CICLO_ACQUA;
+        }
+
+        if (goccia2_attiva[i] === true) {
+            h.geometry.y += VEL_GOCCIA / 60;
+
+            if (h.geometry.y > Y_TERRENO + 200) {
+                h.visibility.alpha = 0;
+                goccia2_attiva[i] = false;
+            }
+        }
+    }
+}
+
+
 export function crea_acqua(s, x_acqua, y_acqua) {
     acqua = [];
 
@@ -557,10 +618,28 @@ export function crea_acqua2(s, x_acqua, y_acqua) {
      for (let i = 0; i < x_acqua.length; i++) {
         let t = PP.assets.sprite.add(s, ss_acqua2, x_acqua[i], y_acqua[i], 0.5, 0.5);
         acqua2.push(t);
-     
+
+        t.geometry.scale_x = 1.5;
+        t.geometry.scale_y = 1.5;
 
     PP.assets.sprite.animation_add(t, "movimento", 0, 7, 4, -1);
-    PP.assets.sprite.animation_play(t, "movimento");
+    t.visibility.alpha = 0;
+    
+    }
+}
+
+export function avvia_acqua2(s) {
+    let tempo_attuale = PP.timers.get_time(s);
+
+    if (acqua2_avviata === false &&
+        tempo_attuale >= tempo_inizio_acqua + RITARDO_ACQUA2) {
+
+        for (let i = 0; i < acqua2.length; i++) {
+            PP.assets.sprite.animation_play(acqua2[i], "movimento");
+            acqua2[i].visibility.alpha = 1;
+        }
+
+        acqua2_avviata = true;
     }
 }
 
@@ -594,9 +673,10 @@ export function carica_livellofogne(s) {
     img_luce = PP.assets.image.load(s, "assets/images/immagine_luce.png")
     img_goccia = PP.assets.image.load(s, "assets/images/Goccia.png");
     ss_acqua = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia.png", L_ACQUA, A_ACQUA);
-    ss_acqua2 = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia2.png", L_ACQUA2, A_ACQUA2);
+    ss_acqua2 = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia.png", L_ACQUA2, A_ACQUA2);
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_png_fogne = PP.assets.image.load(s, "assets/images/PNGFogne.png");
+    img_tubo = PP.assets.image.load(s, "assets/images/tubo.png");
 }
 
 export function crea_camera(s) {

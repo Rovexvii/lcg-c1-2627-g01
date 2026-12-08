@@ -3,7 +3,8 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
-    crea_luce, aggiorna_luce, crea_acqua, crea_acqua2, crea_item, crea_goccia, muovi_goccia, png_fogne } from "../livello.js";
+    crea_luce, aggiorna_luce, crea_acqua, crea_acqua2, crea_item, crea_goccia, muovi_goccia, png_fogne, 
+    avvia_acqua2, crea_goccia2, muovi_goccia2} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 
@@ -11,7 +12,7 @@ const X_CASSA = [2140, 4600];
 const Y_CASSA = [810, 55];
 
 const X_PIUMA = [2000, 4950, 2500, 1520];
-const Y_PIUMA = [100, -200, 450, 535];
+const Y_PIUMA = [100, -200, 450, 335];
 
 const X_ITEM = [4850];
 const Y_ITEM = [525];
@@ -22,8 +23,10 @@ const Y_ACQUA = [252, 252, 252];
 const X_ACQUA2 = [1525];
 const Y_ACQUA2 = [252];
 
-const X_GOCCIA = [1348, 1698, 1523, 3098];
-const Y_GOCCIA = [260, 260, 260, 260];
+const X_GOCCIA = [1348, 1698, 3098];
+const Y_GOCCIA = [260, 260, 260];
+const X_GOCCIA2 = [1523];
+const Y_GOCCIA2 = [260];
 
 const X_CASSAFISSA = [4960, 1840];
 const Y_CASSAFISSA = [-20, 55];
@@ -51,9 +54,11 @@ function preload(s) {
 
  function create(s) {
     crea_acqua(s, X_ACQUA, Y_ACQUA);
+    crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
     png_fogne(s, 800, 533);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_goccia(s, X_GOCCIA, Y_GOCCIA);
+    crea_goccia2(s, X_GOCCIA2, Y_GOCCIA2);
     crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
@@ -76,6 +81,8 @@ function update(s) {
     anima_morte();
     aggiorna_luce();
     muovi_goccia(s);
+    muovi_goccia2(s);
+    avvia_acqua2(s);
     aggiorna_partita(s);
 }
 
