@@ -50,6 +50,8 @@ const L_CASSA = 80;
 
 const A_ACQUA = 76;
 const L_ACQUA = 63;
+const A_ACQUA2 = 76;
+const L_ACQUA2 = 63;
 
 const A_GOCCIA = 14;
 const VEL_GOCCIA = 90;
@@ -93,12 +95,15 @@ export let luce;
 export let fogne;
 export let tempo_inizio_acqua;
 let goccia_attiva;
+export let png_c;
+export let png_f;
 
 export let goccia;
 export let posizione_goccia;
 export let tempo_goccia;
 
 export let acqua;
+export let acqua2;
 export let item;
 
 export let caduta_attivata;
@@ -125,6 +130,9 @@ export let img_gru;
 export let img_acqua;
 export let ss_morte;
 export let ss_acqua;
+export let ss_acqua2;
+export let img_png_cantiere;
+export let img_png_fogne;
 
 
 export function crea_layer(s, img) {
@@ -484,6 +492,9 @@ export function crea_goccia(s, x_goccia, y_goccia) {
         PP.physics.set_allow_gravity(g, false);
         PP.physics.add_overlap_f(s, morte, g, colpisci_goccia);
 
+        g.geometry.scale_x = 1.7;
+        g.geometry.scale_y = 1.7;
+
         goccia.push(g);
         posizione_goccia.push(y_goccia[i]);
         tempo_goccia.push(tempo_inizio_acqua + RITARDO_GOCCIA);
@@ -531,6 +542,9 @@ export function crea_acqua(s, x_acqua, y_acqua) {
         let q = PP.assets.sprite.add(s, ss_acqua, x_acqua[i], y_acqua[i], 0.5, 0.5);
         acqua.push(q);
 
+        q.geometry.scale_x = 1.5;
+        q.geometry.scale_y = 1.5;
+
         PP.assets.sprite.animation_add(q, "movimento", 0, 7, 4, -1);
         PP.assets.sprite.animation_play(q, "movimento");
     }
@@ -539,15 +553,23 @@ export function crea_acqua(s, x_acqua, y_acqua) {
 }
 
 export function crea_acqua2(s, x_acqua, y_acqua) {
-    acqua = []
+    acqua2 = []
      for (let i = 0; i < x_acqua.length; i++) {
-        let q = PP.assets.sprite.add(s, ss_acqua, x_acqua[i], y_acqua[i], 0.5, 0.5);
-        acqua.push(q);
+        let t = PP.assets.sprite.add(s, ss_acqua2, x_acqua[i], y_acqua[i], 0.5, 0.5);
+        acqua2.push(t);
      
 
-    PP.assets.sprite.animation_add(q, "movimento", 3, 4, 3, -1);
-    PP.assets.sprite.animation_play(q, "movimento");
+    PP.assets.sprite.animation_add(t, "movimento", 0, 7, 4, -1);
+    PP.assets.sprite.animation_play(t, "movimento");
     }
+}
+
+export function png_cantiere(s, x, y) {
+     png_c = PP.assets.image.add(s, img_png_cantiere, x, y, 0.5, 0.5);
+}
+
+export function png_fogne(s, x, y) {
+    png_f = PP.assets.image.add(s, img_png_fogne, x, y, 0.5, 0.5);
 }
 
 
@@ -562,6 +584,7 @@ export function carica_livellocantiere(s) {
     img_cantiere = PP.assets.image.load (s, "assets/images/sfondo_cantiere.png");
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_gru = PP.assets.image.load(s, "assets/images/gru.png");
+    img_png_cantiere = PP.assets.image.load(s, "assets/images/PNGCantiere.png");
 }
 
 export function carica_livellofogne(s) {
@@ -571,7 +594,9 @@ export function carica_livellofogne(s) {
     img_luce = PP.assets.image.load(s, "assets/images/immagine_luce.png")
     img_goccia = PP.assets.image.load(s, "assets/images/Goccia.png");
     ss_acqua = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia.png", L_ACQUA, A_ACQUA);
+    ss_acqua2 = PP.assets.sprite.load_spritesheet(s, "assets/images/Sprite_goccia2.png", L_ACQUA2, A_ACQUA2);
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
+    img_png_fogne = PP.assets.image.load(s, "assets/images/PNGFogne.png");
 }
 
 export function crea_camera(s) {

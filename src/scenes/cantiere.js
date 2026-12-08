@@ -2,7 +2,7 @@ import { morte, crea_morte, muovi_morte, animazione, anima_morte, frena, carica_
 import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
-    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru} from "../livello.js";
+    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6];
@@ -24,14 +24,14 @@ const X_MURODX = [L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIE
 const Y_MURODX = [392, -8, -408, -808];
 
 const X_TERRENO = [1000];
-const Y_TERRENI = [892  ];
+const Y_TERRENI = [892];
 const L_TERRENO = [4000];
 
 const X_CASSAFISSA = [3130];
 const Y_CASSAFISSA = [-345];
 
-const X_PIUMA = [399, 1000];
-const Y_PIUMA = [485, 485];
+const X_PIUMA = [2000, 3000];
+const Y_PIUMA = [-450, 200];
 
 const X_ITEM = [600];
 const Y_ITEM = [525];
@@ -53,8 +53,10 @@ function preload(s) {
 }
 
  function create(s) {
+    
     crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_cantiere(s);
+    png_cantiere(s, 700, Y_TERRENO - 69);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
