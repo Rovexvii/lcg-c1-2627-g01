@@ -5,8 +5,8 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
-const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6];
-const Y_PIATTAFORMA = [280, 120, -475];
+const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6, (L_CANTIERE * 0.6) + 170];
+const Y_PIATTAFORMA = [280, 120, -475, -1275];
 
 const X_PIANO = [];
 const Y_PIANO = [];
@@ -17,11 +17,11 @@ const Y_GRU = [-1300];
 const X_CASSA = [2230];
 const Y_CASSA = [-265];
 
-const X_MUROSX = [L_CANTIERE * 0.6, L_CANTIERE * 0.6, L_CANTIERE * 0.6,];
-const Y_MUROSX = [150, -250, -950];
+const X_MUROSX = [L_CANTIERE * 0.6, L_CANTIERE * 0.6, L_CANTIERE * 0.6, L_CANTIERE * 0.6];
+const Y_MUROSX = [150, -250, -950, -1350];
 
-const X_MURODX = [L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6];
-const Y_MURODX = [392, -8, -408, -808];
+const X_MURODX = [L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6, L_CANTIERE * 1.6];
+const Y_MURODX = [392, -8, -408, -808, -1208];
 
 const X_TERRENO = [1000];
 const Y_TERRENI = [892];
@@ -30,20 +30,20 @@ const L_TERRENO = [4000];
 const X_CASSAFISSA = [3130];
 const Y_CASSAFISSA = [-345];
 
-const X_PIUMA = [2000, 3000];
-const Y_PIUMA = [-450, 200];
+const X_PIUMA = [100, 2300, 2000];
+const Y_PIUMA = [-1200, 180, -650];
 
-const X_ITEM = [600];
-const Y_ITEM = [525];
+const X_ITEM = [(L_CANTIERE * 0.6) + 170];
+const Y_ITEM = [-1350];
 
-const X_PIATTAFORMAMOBILE = [2200, 500, 100];
-const Y_PIATTAFORMAMOBILE = [-300, -550, -800];
+const X_PIATTAFORMAMOBILE = [2200, 500, 100, 1250];
+const Y_PIATTAFORMAMOBILE = [-300, -600, -800, -650];
 
-const X_PIATTAFORMAMOBILEX = [1700, 1500];
+const X_PIATTAFORMAMOBILEX = [1725, 1750];
 const Y_PIATTAFORMAMOBILEX = [-50, -500];
 
-const X_PIATTAFORMACADENTE = [400, 700];
-const Y_PIATTAFORMACADENTE = [500, 550];
+const X_PIATTAFORMACADENTE = [1600, 2050, 1600];
+const Y_PIATTAFORMACADENTE = [-900, -1050, -1200];
 
 const FPS_FISICA = 300;
 
