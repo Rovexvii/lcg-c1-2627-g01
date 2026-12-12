@@ -70,9 +70,11 @@ const SPAZIO_SOTTO = 500;
 
 const ANTICIPO_CAMERA = 100;
 
-const TEMPO_CADUTA = 1000;
+const TEMPO_CADUTA = 850;
 const TEMPO_RICOMPARSA = 2000;
 const TOLLERANZA_CONTATTO = 15;
+const Y_FINE_CADUTA = 1100;
+const VEL_CADUTA = 1000;
 
 
 export let terreno;
@@ -104,15 +106,19 @@ export let goccia;
 export let posizione_goccia;
 let goccia_attiva;
 export let tempo_goccia;
+/*
 export let tempo_goccia2;
 export let goccia2;
 export let posizione_goccia2;
 let goccia2_attiva;
-
+*/
 export let acqua;
 export let acqua2;
 export let acqua2_avviata = false;
 export let item;
+
+let stato_piattaforma;
+let tempo_piattaforma;
 
 export let caduta_attivata;
 export let tempo_attivazione;
@@ -318,73 +324,73 @@ export function muovi_piattaforma() {
   }
 }
 
-export function crea_piattaformacadente (s, x_piattaformacadente, y_piattaformacadente) {
-      piattaformacadente = [];
-      caduta_attivata = [];
-      tempo_attivazione = [];
-      caduta_iniziata = [];
-      posizione_inizialex = [];
-      posizione_inizialey = [];
-      tempo_ricomparsa = [];
+export function crea_piattaformacadente(s, x_piattaformacadente, y_piattaformacadente) {
+    piattaformacadente = [];
+    stato_piattaforma = [];
+    tempo_piattaforma = [];
+    posizione_inizialey = [];
 
-  for (let i = 0; i < x_piattaformacadente.length; i++) {
-    let d = PP.assets.image.add (s, img_piattaformacadente,
-      x_piattaformacadente[i], y_piattaformacadente[i], 0.5, 0.5);
+        for (let i = 0; i < x_piattaformacadente.length; i++) {
+
+    let d = PP.assets.image.add(s, img_piattaformacadente, x_piattaformacadente[i], y_piattaformacadente[i], 0.5, 0.5);
+
     PP.physics.add(s, d, PP.physics.type.DYNAMIC);
     PP.physics.set_allow_gravity(d, false);
     PP.physics.set_immovable(d, true);
 
-    piattaformacadente.push(d);
-    caduta_attivata.push(false);
-    tempo_attivazione.push (0); 
-    caduta_iniziata.push (false);
+        piattaformacadente.push(d);
+        stato_piattaforma.push(0);
+        tempo_piattaforma.push(0);
+        posizione_inizialey.push(y_piattaformacadente[i]);
 
-    posizione_inizialex.push (x_piattaformacadente[i]);
-    posizione_inizialey.push (y_piattaformacadente[i]);
-    tempo_ricomparsa.push (0);
-
-    PP.physics.add_collider_f(s, morte, d, caduta)
-  }
+    PP.physics.add_collider_f(s, morte, d, caduta);
+    }
 }
 
-export function caduta (s, morte, piattaforma) { 
+export function caduta(s, morte, piattaforma) {
+
     for (let i = 0; i < piattaformacadente.length; i++) {
-        if (piattaforma === piattaformacadente[i] && caduta_attivata[i] === false) {
-            let morte_sotto = morte.geometry.y + A_MORTE / 2;
-            let piattaforma_sopra = piattaforma.geometry.y - A_PIATTAFORMA / 2;
-            if (morte_sotto >= piattaforma_sopra - TOLLERANZA_CONTATTO &&
-                morte_sotto <= piattaforma_sopra + TOLLERANZA_CONTATTO &&
-                PP.physics.get_velocity_y (morte) >= 0) {
-                    caduta_attivata [i] = true;
-                    tempo_attivazione[i] = PP.timers.get_time (s);
-                }
+
+    if (piattaforma === piattaformacadente[i] && stato_piattaforma[i] === 0) {
+        let morte_sotto = morte.geometry.y + A_MORTE / 2;
+        let piattaforma_sopra = piattaforma.geometry.y - A_PIATTAFORMA / 2;
+
+        if (morte_sotto >= piattaforma_sopra - TOLLERANZA_CONTATTO && morte_sotto <= piattaforma_sopra + TOLLERANZA_CONTATTO && PP.physics.get_velocity_y(morte) >= 0) {
+                stato_piattaforma[i] = 1;
+                tempo_piattaforma[i] = PP.timers.get_time(s);
+            }
         }
     }
 }
 
 export function muovi_piattaformacadente(s) {
+
     let tempo_attuale = PP.timers.get_time(s);
+
     for (let i = 0; i < piattaformacadente.length; i++) {
         let d = piattaformacadente[i];
-        if (caduta_attivata[i] === true &&
-            caduta_iniziata[i] === false) {
-            if (tempo_attuale - tempo_attivazione[i] >= TEMPO_CADUTA) {
-                PP.physics.set_immovable(d, false);
-                PP.physics.set_allow_gravity(d, true);
-                caduta_iniziata[i] = true;
-                tempo_ricomparsa[i] = tempo_attuale;
-            }
-        } if (caduta_iniziata[i] === true &&
-            tempo_attuale - tempo_ricomparsa[i] >= TEMPO_RICOMPARSA) {
-            PP.physics.set_allow_gravity(d, false);
+
+        if (stato_piattaforma[i] === 1 && tempo_attuale - tempo_piattaforma[i] >= TEMPO_CADUTA) {
+            PP.physics.set_immovable(d, false);
+            PP.physics.set_velocity_y(d, VEL_CADUTA);
+            stato_piattaforma[i] = 2;
+        }
+
+        if (stato_piattaforma[i] === 2 && d.geometry.y >= Y_FINE_CADUTA) {
+            d.geometry.y = Y_FINE_CADUTA;
             PP.physics.set_velocity_y(d, 0);
-            d.geometry.x = posizione_inizialex[i];
-            d.geometry.y = posizione_inizialey[i];
             PP.physics.set_immovable(d, true);
-            caduta_attivata[i] = false;
-            caduta_iniziata[i] = false;
-            tempo_attivazione[i] = 0;
-            tempo_ricomparsa[i] = 0;
+            d.visibility.alpha = 0;
+            tempo_piattaforma[i] = tempo_attuale;
+            stato_piattaforma[i] = 3;
+        }
+
+        if (stato_piattaforma[i] === 3 && tempo_attuale - tempo_piattaforma[i] >= TEMPO_RICOMPARSA) {
+            d.geometry.y = posizione_inizialey[i];
+            d.visibility.alpha = 1;
+            PP.physics.set_velocity_y(d, 0);
+            PP.physics.set_immovable(d, true);
+            stato_piattaforma[i] = 0;
         }
     }
 }
@@ -567,7 +573,7 @@ export function muovi_goccia(s) {
         }
     }
 }
-
+/*
 export function muovi_goccia2(s) {
     let tempo_attuale = PP.timers.get_time(s);
 
@@ -594,7 +600,7 @@ export function muovi_goccia2(s) {
         }
     }
 }
-
+*/
 
 export function crea_acqua(s, x_acqua, y_acqua) {
     acqua = [];
@@ -612,7 +618,7 @@ export function crea_acqua(s, x_acqua, y_acqua) {
 
     tempo_inizio_acqua = PP.timers.get_time(s);
 }
-
+/*
 export function crea_acqua2(s, x_acqua, y_acqua) {
     acqua2 = []
      for (let i = 0; i < x_acqua.length; i++) {
@@ -642,7 +648,7 @@ export function avvia_acqua2(s) {
         acqua2_avviata = true;
     }
 }
-
+*/
 export function png_cantiere(s, x, y) {
      png_c = PP.assets.image.add(s, img_png_cantiere, x, y, 0.5, 0.5);
 }

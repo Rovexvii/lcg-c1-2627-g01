@@ -1,86 +1,139 @@
 import { nuovo_livello } from "../partita.js";
 
 const BIANCO = "0xFFFFFF";
+const BLU = "0x0024B4";
+
 const FRECCIA_SINISTRA = PP.key_codes.LEFT;
 const FRECCIA_DESTRA = PP.key_codes.RIGHT;
-const TESTI = [
-    "Per tutta l'estate Astro raccoglie kiwi nel bosco.",
-    "I polli, invece, passano l'estate a ballare.",
-    "Arriva l'inverno. Astro ha i suoi kiwi, i polli no.",
-    "I polli guardano i kiwi di Astro. Che invidia!",
-    "Così li rubano tutti e scappano nel bosco.",
-    "Astro parte all'inseguimento: rivuole i suoi kiwi!",
-];
+
+const L_BOTTONE = 50;
 
 let img_vignette;
-
 let vignette;
-let testo;
-
 let numero;
+
+let bottone_avanti;
+let bottone_indietro;
+let sfondo_indietro;
+let sfondo_avanti;
+
 
 function preload(s) {
   img_vignette = [];
-  for (let i = 0; i < TESTI.length; i++) {
-    let img = PP.assets.image.load(s,
-      "assets/images/vignetta_" + i + ".png");
+  for (let i = 0; i < 3; i++) {
+    let img = PP.assets.image.load(s, "assets/images/vignetta_" + i + ".png");
     img_vignette.push(img);
   }
 }
+
 
 function create(s) {
   numero = 0;
   vignette = [];
   crea_vignette(s);
-  crea_testi(s);
   mostra_vignetta();
+  crea_bottoneavanti(s);
+  crea_bottoneindietro(s);
 }
 
+
 function crea_vignette(s) {
-  for (let i = 0; i < img_vignette.length; i++) {
-    let v = PP.assets.image.add(s, img_vignette[i],
-      LARGHEZZA / 2, 300, 0.5, 0.5);
+for (let i = 0; i < img_vignette.length; i++) {
+  let v = PP.assets.image.add(s, img_vignette[i],
+    LARGHEZZA / 2, ALTEZZA / 2, 0.5, 0.5);
     v.visibility.hidden = true;
     vignette.push(v);
   }
 }
 
-function crea_testi(s) {
-  testo = PP.shapes.text_styled_add(s,
-    LARGHEZZA / 2, 625, "",
-    20, FONT, "normal", BIANCO, null, 0.5, 0.5);
-  PP.shapes.text_styled_add(s,
-    LARGHEZZA / 2, 685, "SPAZIO PER CONTINUARE",
-    12, FONT, "normal", BIANCO, null, 0.5, 0.5);
-}
 
 function mostra_vignetta() {
-  vignette[numero].visibility.hidden = false;
-  PP.shapes.text_change(testo, TESTI[numero]);
+    vignette[numero].visibility.hidden = false;
 }
+
+
+function crea_bottoneavanti(s) {
+  sfondo_avanti = PP.shapes.rectangle_add(
+    s, LARGHEZZA - 65, ALTEZZA - 55,
+    L_BOTTONE, L_BOTTONE, BLU, 1
+  );
+  
+  bottone_avanti = PP.shapes.text_styled_add(
+    s, LARGHEZZA - 65, ALTEZZA - 55,
+    ">", 26, FONT, "normal", BIANCO, null, 0.5, 0.5
+  );
+
+PP.interactive.mouse.add(sfondo_avanti, "pointerdown", avanti);
+PP.interactive.mouse.add(sfondo_avanti, "pointerover", evidenzia_avanti);
+PP.interactive.mouse.add(sfondo_avanti, "pointerout", normale_avanti);
+
+normale_avanti(s);
+}
+
+
+function crea_bottoneindietro(s) {
+  sfondo_indietro = PP.shapes.rectangle_add(
+    s, LARGHEZZA - 130, ALTEZZA - 55,
+    L_BOTTONE, L_BOTTONE, BLU, 1
+  );
+
+  bottone_indietro = PP.shapes.text_styled_add(
+    s, LARGHEZZA - 130, ALTEZZA - 55,
+    "<", 26, FONT, "normal", BIANCO, null, 0.5, 0.5
+  );
+
+PP.interactive.mouse.add(sfondo_indietro, "pointerdown", indietro);
+PP.interactive.mouse.add(sfondo_indietro, "pointerover", evidenzia_indietro);
+PP.interactive.mouse.add(sfondo_indietro, "pointerout", normale_indietro);
+
+normale_indietro(s);
+}
+
+
+function evidenzia_avanti(s) {
+  sfondo_avanti.visibility.alpha = 1;
+}
+
+function normale_avanti(s) {
+  sfondo_avanti.visibility.alpha = 0.5;
+}
+
+function evidenzia_indietro(s) {
+  sfondo_indietro.visibility.alpha = 1;
+}
+
+function normale_indietro(s) {
+  sfondo_indietro.visibility.alpha = 0.5;
+}
+
 
 function update(s) {
   if (PP.interactive.kb.is_key_just_down(s, FRECCIA_DESTRA)) {
     avanti(s);
   }
+
   if (PP.interactive.kb.is_key_just_down(s, FRECCIA_SINISTRA)) {
     indietro(s);
   }
 }
 
+
 function avanti(s) {
   vignette[numero].visibility.hidden = true;
-  numero += 1;
-  if (numero < TESTI.length) {
+    numero++;
+
+  if (numero < vignette.length) {
     mostra_vignetta();
   } else {
-    nuovo_livello("cantiere");
+    nuovo_livello("mappa");
   }
 }
 
+
 function indietro(s) {
   vignette[numero].visibility.hidden = true;
-  numero -= 1;
+    numero--;
+
   if (numero >= 0) {
     mostra_vignetta();
   } else {
@@ -88,6 +141,8 @@ function indietro(s) {
   }
 }
 
+
 function destroy(s) {}
+
 
 PP.scenes.add("storia", preload, create, update, destroy);

@@ -3,8 +3,7 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
-    crea_luce, aggiorna_luce, crea_acqua, crea_acqua2, crea_item, crea_goccia, muovi_goccia, png_fogne, 
-    avvia_acqua2, crea_goccia2, muovi_goccia2} from "../livello.js";
+    crea_luce, aggiorna_luce, crea_acqua, crea_item, crea_goccia, muovi_goccia, png_fogne} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 
@@ -54,11 +53,15 @@ function preload(s) {
 
  function create(s) {
     crea_acqua(s, X_ACQUA, Y_ACQUA);
+    /*
     crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
+    */
     png_fogne(s, 800, 533);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_goccia(s, X_GOCCIA, Y_GOCCIA);
+    /*
     crea_goccia2(s, X_GOCCIA2, Y_GOCCIA2);
+    */
     crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
@@ -68,7 +71,6 @@ function preload(s) {
     crea_piano(s, X_PIANO, Y_PIANO);
     crea_pedana(s, X_PEDANA, Y_PEDANA);
     crea_cassafissa(s, X_CASSAFISSA, Y_CASSAFISSA);
-    crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
     crea_luce(s);
     crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
@@ -81,8 +83,12 @@ function update(s) {
     anima_morte();
     aggiorna_luce();
     muovi_goccia(s);
+    /*
+    muovi_goccia2(s);
+    
     muovi_goccia2(s);
     avvia_acqua2(s);
+    */
     aggiorna_partita(s);
 }
 
