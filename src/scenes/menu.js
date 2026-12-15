@@ -8,32 +8,48 @@ const NERO = "0x000000";
 
 const L_BOTTONE = 230;
 const A_BOTTONE = 65;
+const X_BOTTONI = 310;
+const Y_GIOCA = 445;
+const Y_STORIA = 520;
+const Y_CREDITI = 595;
 
 let bottone;
 let bottone_storia;
+let bottone_crediti;
 let sfondo_bottone;
 let sfondo_bottonestoria;
+let sfondo_bottonecrediti;
 
-function preload(s) {}
+let img_sfondocopertina;
+
+function preload(s) {
+    img_sfondocopertina = PP.assets.image.load(s, "assets/images/sfondo_copertina.PNG");
+}
 
 function create(s) {
-  mostra_titolo(s);
-  crea_bottone(s);
-  crea_bottonestoria(s);
+    crea_sfondocopertina(s);
+    /*mostra_titolo(s);*/
+    crea_bottone(s);
+     crea_bottonestoria(s);
+     crea_bottonecrediti(s);
 }
 
-function mostra_titolo(s) {
+function crea_sfondocopertina(s) {
+  let sfondo_copertina = PP.assets.image.add(s, img_sfondocopertina, LARGHEZZA / 2, ALTEZZA / 2, 0.5, 0.5);
+}
+
+/*function mostra_titolo(s) {
     PP.shapes.text_styled_add(s, LARGHEZZA - 1020, ALTEZZA / 5, "DEADtective", 64, FONT, 
     "normal", BIANCO, null, 0.5, 0.5);
-}
+}*/
 
 function crea_bottone(s) {
     sfondo_bottone = PP.shapes.rectangle_add(s,
-    LARGHEZZA - 1070, ALTEZZA / 2,
+    X_BOTTONI, Y_GIOCA,
     L_BOTTONE, A_BOTTONE, BLU, 1);
 
     bottone = PP.shapes.text_styled_add(s,
-        LARGHEZZA - 1070, ALTEZZA / 2, " GIOCA ",
+        X_BOTTONI, Y_GIOCA, " GIOCA ",
         32, FONT, "normal", BIANCO, null, 0.5, 0.5);
 
   PP.interactive.mouse.add(sfondo_bottone, "pointerdown", gioca);
@@ -45,12 +61,12 @@ function crea_bottone(s) {
 
 function crea_bottonestoria(s) {
     sfondo_bottonestoria = PP.shapes.rectangle_add(s,
-    LARGHEZZA - 1070, ALTEZZA / 1.6,
+    X_BOTTONI, Y_STORIA,
     L_BOTTONE, A_BOTTONE, BLU, 1);
 
     bottone_storia = PP.shapes.text_styled_add(s,
-        LARGHEZZA - 1070, ALTEZZA / 1.6, " STORIA ",
-        32, FONT, "normal", BIANCO, null, 0.5, 0.5);
+    X_BOTTONI, Y_STORIA, " STORIA ",
+    32, FONT, "normal", BIANCO, null, 0.5, 0.5);
 
   PP.interactive.mouse.add(sfondo_bottonestoria, "pointerdown", storia);
   PP.interactive.mouse.add(sfondo_bottonestoria, "pointerover", evidenzia_storia);
@@ -59,12 +75,34 @@ function crea_bottonestoria(s) {
   normale_storia(s);
 }
 
+function crea_bottonecrediti(s) {
+    sfondo_bottonecrediti = PP.shapes.rectangle_add(s,
+    X_BOTTONI, Y_CREDITI,
+    L_BOTTONE, A_BOTTONE, BLU, 1);
+
+    bottone_crediti = PP.shapes.text_styled_add(s,
+    X_BOTTONI, Y_CREDITI, " CREDITI ",
+    32, FONT, "normal", BIANCO, null, 0.5, 0.5);
+
+  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerdown", crediti);
+  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerover", evidenzia_crediti);
+  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerout", normale_crediti);
+
+  normale_crediti(s);
+}
+
+
+
 function gioca(s) {
   nuovo_livello("mappa");
 }
 
 function storia(s) {
   nuovo_livello("storia");
+}
+
+function crediti(s) {
+  nuovo_livello("crediti");
 }
 
 function evidenzia(s) {
@@ -81,6 +119,14 @@ function evidenzia_storia(s) {
 
 function normale_storia(s) {
     sfondo_bottonestoria.visibility.alpha = 0.01;
+}
+
+function evidenzia_crediti(s) {
+    sfondo_bottonecrediti.visibility.alpha = 1;
+}
+
+function normale_crediti(s) {
+    sfondo_bottonecrediti.visibility.alpha = 0.01;
 }
 
 function update(s) {}

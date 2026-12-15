@@ -99,6 +99,9 @@ export let luce;
 export let fogne;
 export let tempo_inizio_acqua;
 
+let piume_raccolte = [];
+let item_raccolti = [];
+
 export let png_c;
 export let png_f;
 
@@ -157,20 +160,30 @@ export function crea_layer(s, img) {
     return layer;
 }
 
+function crea_identificatore(x, y) {
+    return x + "_" + y;
+}
+
 export function crea_piuma(s, x_piuma, y_piuma) {
     piuma = [];
-
     for (let i = 0; i < x_piuma.length; i++) {
-        let u = PP.assets.image.add(s, img_piuma, x_piuma[i], y_piuma[i], 0.5, 0.5);
-        piuma.push(u);
+        let id = crea_identificatore(x_piuma[i], y_piuma[i]);
+        if (piume_raccolte.indexOf(id) === -1) {
+            let u = PP.assets.image.add(s, img_piuma, x_piuma[i], y_piuma[i], 0.5, 0.5);
+            piuma.push(u);
 
-        PP.physics.add(s, u, PP.physics.type.STATIC);
-        PP.physics.add_overlap_f(s, morte, u, raccogli_piuma);
+            PP.physics.add(s, u, PP.physics.type.STATIC);
+            PP.physics.add_overlap_f(s, morte, u, raccogli_piuma);
+        }
     }
 }
 
 function raccogli_piuma(s, morte, piuma) {
-    PP.assets.destroy(piuma);
+    let id = crea_identificatore(piuma.geometry.x, piuma.geometry.y);
+    if (piume_raccolte.indexOf(id) === -1) {
+        piume_raccolte.push(id);
+        PP.assets.destroy(piuma);
+    }
 }
 
 export function crea_item(s, x_item, y_item) {
