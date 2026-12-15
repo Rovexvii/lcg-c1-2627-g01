@@ -13,7 +13,7 @@ const ESCURSIONE = 130;
 const ESCURSIONEX = 200;
 
 const L_MORTE = 80;
-const A_MORTE = 137;
+const A_MORTE = 80;
 
 
 const L_PIUMA = 30;
@@ -64,7 +64,7 @@ const RITARDO_ACQUA2 = 1000;
 const A_CASSAFISSA = 240;
 const L_CASSAFISSA = 80;
 
-const A_TERRENO = 600;
+export const A_TERRENO = 600;
 
 const SPAZIO_SOTTO = 500;
 
@@ -151,6 +151,9 @@ export let ss_acqua2;
 export let img_png_cantiere;
 export let img_png_fogne;
 export let img_tubo;
+export let img_terreno = [];
+export let immagini_terreno;
+export let img_terreno_cantiere;
 
 
 export function crea_layer(s, img) {
@@ -205,18 +208,59 @@ function raccogli_item(s, morte, item) {
 }
 
 
-export function crea_terreno(s, x_terreno, y_terreni, l_terreno) {
-  terreno = [];
-  for (let i = 0; i < x_terreno.length; i++) {
-    let t = PP.shapes.rectangle_add(s, x_terreno[i], y_terreni[i], l_terreno[i], A_TERRENO, TERRA, 1);
-    PP.physics.add(s, t, PP.physics.type.STATIC);
-    terreno.push(t);
-  }
+export function crea_terreno(s, x_terreno, y_terreni, l_terreno, scala_x, scala_y) {
+    terreno = [];
+    immagini_terreno = [];
+
+    for (let i = 0; i < x_terreno.length; i++) {
+
+        let t = PP.shapes.rectangle_add(s, x_terreno[i], y_terreni[i], l_terreno[i], A_TERRENO, TERRA, 1);
+        PP.physics.add(s, t, PP.physics.type.STATIC);
+        terreno.push(t);
+
+        // Seleziona un'immagine dall'array
+        let immagine_terreno = img_terreno[i % img_terreno.length];
+
+        // Controllo temporaneo per capire se l'immagine è caricata
+        console.log("Immagine terreno:", i, immagine_terreno);
+
+        let immagine = PP.assets.image.add(s, immagine_terreno, x_terreno[i], y_terreni[i], 0.5, 0.5);
+
+        immagine.geometry.scale_x = scala_x[i] ?? 1;
+        immagine.geometry.scale_y = scala_y[i] ?? 1;
+
+        immagini_terreno.push(immagine);
+    }
 }
 
+
+export function crea_terreno_cantiere(s, x, y, larghezza, altezza) {
+
+    let terreno_cantiere = PP.assets.tilesprite.add(
+        s, img_terreno_cantiere, x, y, larghezza, altezza, 0, 0
+    );
+
+    terreno_cantiere.geometry.scale_x = 3;
+    terreno_cantiere.geometry.scale_y = 3;
+
+    let t = PP.shapes.rectangle_add(
+        s, x + larghezza / 2, (y + altezza / 2), larghezza, altezza,
+        ROSSO,
+        0
+    );
+
+    // Aggiunge la fisica statica
+    PP.physics.add(s, t, PP.physics.type.STATIC);
+
+    terreno = [t];
+
+    return terreno_cantiere;
+}
+
+
 export function crea_collisione_terreno(s) {
-        for (let i = 0; i < terreno.length; i++) {
-        PP.physics.add_collider(s, terreno[i], morte);
+    for (let i = 0; i < terreno.length; i++) {
+        PP.physics.add_collider(s, morte, terreno[i]);
     }
 }
 
@@ -230,13 +274,13 @@ export function crea_gru(s, x_gru, y_gru) {
 }
 
 export function crea_muletto(s) {
-    muletto = PP.assets.image.add(s, img_ruspa, 2218, Y_TERRENO - A_MULETTO / 2, 0.5, 0.5);
+    muletto = PP.assets.image.add(s, img_ruspa, 2218, (Y_TERRENO - A_MULETTO / 2), 0.5, 0.5);
     PP.physics.add(s, muletto, PP.physics.type.STATIC);
     PP.physics.add_collider(s, morte, muletto);
 }
 
 export function crea_mulettoalto(s) {
-    mulettoalto = PP.assets.image.add(s, img_ruspaalto, 2220, Y_TERRENO - A_MULETTO / 2 - MULETTO_SOPRA, 0.5, 0.5);
+    mulettoalto = PP.assets.image.add(s, img_ruspaalto, 2220, (Y_TERRENO - A_MULETTO / 2 - MULETTO_SOPRA), 0.5, 0.5);
     PP.physics.add(s, mulettoalto, PP.physics.type.STATIC);
     PP.physics.add_collider(s, murodx[0], mulettoalto);
 }
@@ -683,7 +727,7 @@ export function carica_livellocantiere(s) {
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_gru = PP.assets.image.load(s, "assets/images/gru.png");
     img_png_cantiere = PP.assets.image.load(s, "assets/images/PNGCantiere.png");
-}
+    img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");}
 
 export function carica_livellofogne(s) {
     img_cassa = PP.assets.image.load(s, "assets/images/cassa_colori.png");
@@ -696,6 +740,12 @@ export function carica_livellofogne(s) {
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_png_fogne = PP.assets.image.load(s, "assets/images/PNGFogne.png");
     img_tubo = PP.assets.image.load(s, "assets/images/tubo.png");
+
+    img_terreno = [];
+
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno1.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno2.png"));
+
 }
 
 export function crea_camera(s) {

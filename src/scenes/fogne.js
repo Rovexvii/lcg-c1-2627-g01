@@ -36,6 +36,8 @@ const Y_PIANO = [120, 200, 200];
 const X_TERRENO = [1000, 2050, 2550, 3210, 3535, 4185, 4900];
 const Y_TERRENI = [900, 1100, 1150, 900, 1075, 1125, 875];
 const L_TERRENO = [2000, 100, 900, 550, 100, 1200, 420];
+const SCALA_X_TERRENO = [4, 4];
+const SCALA_Y_TERRENO = [3, 3];
 
 const X_PIATTAFORMAMOBILE = [3800];
 const Y_PIATTAFORMAMOBILE = [350];
@@ -57,12 +59,12 @@ function preload(s) {
     crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
     */
     png_fogne(s, 800, 533);
+    crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO, SCALA_X_TERRENO, SCALA_Y_TERRENO);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_goccia(s, X_GOCCIA, Y_GOCCIA);
     /*
     crea_goccia2(s, X_GOCCIA2, Y_GOCCIA2);
     */
-    crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
     crea_collisione_terreno(s);
     crea_camera(s);
     crea_cassa(s, X_CASSA, Y_CASSA);

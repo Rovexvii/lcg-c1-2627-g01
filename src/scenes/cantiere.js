@@ -2,7 +2,8 @@ import { morte, crea_morte, muovi_morte, animazione, anima_morte, frena, carica_
 import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_camera, crea_cantiere, muro_sx, muro_dx, 
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
-    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere} from "../livello.js";
+    crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere, 
+    crea_terreno_cantiere, A_TERRENO} from "../livello.js";
 import { nuovo_livello, aggiorna_partita } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6, (L_CANTIERE * 0.6) + 170];
@@ -54,7 +55,13 @@ function preload(s) {
 
  function create(s) {
     
-    crea_terreno(s, X_TERRENO, Y_TERRENI, L_TERRENO);
+    crea_terreno_cantiere(
+    s,
+    X_TERRENO[0] - L_TERRENO[0] / 2,
+    Y_TERRENI[0] - A_TERRENO / 2,
+    L_TERRENO[0],
+    A_TERRENO
+);
     crea_cantiere(s);
     png_cantiere(s, 700, Y_TERRENO - 69);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
