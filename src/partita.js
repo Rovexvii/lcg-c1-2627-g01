@@ -14,6 +14,7 @@ const Y_MAPPA = 50;
 const Y_INVENTARIO = 140;
 
 const TASTO_PAUSA = PP.key_codes.M;
+const TASTO_INVENTARIO = PP.key_codes.I;
 
 export let piume_raccolte = [];
 export let item_raccolti = [];
@@ -109,7 +110,7 @@ function apri_mappa(s) {
 }
 
 function apri_inventario(s) {
-  nuovo_livello("inventario");
+  PP.scenes.start_overlay("inventario");
 }
 
 function evidenzia_mappa(s) {
@@ -129,9 +130,9 @@ function normale_mappa(s) {
 }
 
 export function aggiorna_partita(s) {
-  
   aggiorna_contatore(s);
   controlla_mappa(s);
+  controlla_inventario(s);
 }
 
 export function richiedi_livello(livello) {
@@ -149,8 +150,15 @@ export function controlla_mappa(s) {
   }
 
   if (PP.interactive.kb.is_key_just_down(s, TASTO_PAUSA)) {
-        PP.scenes.start_overlay("mappa");
-    }
+    PP.scenes.start_overlay("mappa");
+  }
+}
+
+export function controlla_inventario(s) {
+  if (PP.interactive.kb.is_key_just_down(s, TASTO_INVENTARIO)) {
+    apri_inventario(s);
+  }
+
 }
 
 export function nuovo_livello(livello) {
