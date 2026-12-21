@@ -161,9 +161,6 @@ function aggiorna_campo_soluzione(s) {
     }
 }
 
-
-// PULSANTE PER VERIFICARE LA RISPOSTA
-
 function crea_bottoneverifica(s) {
 
     bottone_verifica = PP.shapes.rectangle_add(
