@@ -28,6 +28,14 @@ let sfondo_iconainventario;
 
 let livello_attesa = null;
 
+let img_iconamappa;
+let img_iconainventario;
+
+export function carica_hud(s) {
+  img_iconamappa = PP.assets.image.load(s, "assets/images/icona_mappa.png");
+  img_iconainventario = PP.assets.image.load(s, "assets/images/icona_inventario.png");
+}
+
 export function crea_hud(s) {
   layer_hud = PP.layers.create(s);
   PP.layers.set_z_index(layer_hud, 2);
@@ -67,7 +75,7 @@ function aggiorna_contatore(s) {
 }
 
 function crea_iconamappa(s) {
-  sfondo_iconamappa = PP.shapes.rectangle_add(s, X_ICONA, Y_MAPPA, L_ICONA, L_ICONA, BLU, 0.8);
+  sfondo_iconamappa = PP.assets.image.add(s, img_iconamappa, X_ICONA, Y_MAPPA, 0.5, 0.5);
 
   sfondo_iconamappa.tile_geometry.scroll_factor_x = 0;
   sfondo_iconamappa.tile_geometry.scroll_factor_y = 0;
@@ -82,7 +90,7 @@ function crea_iconamappa(s) {
 }
 
 function crea_iconainventario(s) {
-  sfondo_iconainventario = PP.shapes.rectangle_add(s, X_ICONA, Y_INVENTARIO, L_ICONA, L_ICONA, BLU, 0.8);
+  sfondo_iconainventario = PP.assets.image.add(s, img_iconainventario, X_ICONA, Y_INVENTARIO, 0.5, 0.5);
 
   sfondo_iconainventario.tile_geometry.scroll_factor_x = 0;
   sfondo_iconainventario.tile_geometry.scroll_factor_y = 0;

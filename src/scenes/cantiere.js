@@ -4,7 +4,7 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere, 
     crea_terreno_cantiere, A_TERRENO} from "../livello.js";
-import { nuovo_livello, aggiorna_partita, crea_hud } from "../partita.js";
+import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6, (L_CANTIERE * 0.6) + 170];
 const Y_PIATTAFORMA = [280, 120, -475, -1275];
@@ -51,6 +51,7 @@ const FPS_FISICA = 300;
 function preload(s) {
     carica_livellocantiere(s);
     carica_morte(s);
+    carica_hud(s);
 }
 
  function create(s) {
