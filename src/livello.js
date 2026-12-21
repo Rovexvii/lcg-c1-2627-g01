@@ -1,5 +1,5 @@
 import { morte, respawn } from "./morte.js";
-import { nuovo_livello, aggiorna_partita } from "./partita.js";
+import { nuovo_livello, aggiorna_partita, piume_raccolte } from "./partita.js";
 
 export const Y_TERRENO = 592;
 const TERRA = "0xB96E54";
@@ -13,7 +13,7 @@ const ESCURSIONE = 130;
 const ESCURSIONEX = 200;
 
 const L_MORTE = 80;
-const A_MORTE = 80;
+const A_MORTE = 137;
 
 
 const L_PIUMA = 30;
@@ -99,9 +99,6 @@ export let luce;
 export let fogne;
 export let tempo_inizio_acqua;
 
-let piume_raccolte = [];
-let item_raccolti = [];
-
 export let png_c;
 export let png_f;
 
@@ -122,14 +119,7 @@ export let item;
 
 let stato_piattaforma;
 let tempo_piattaforma;
-
-export let caduta_attivata;
-export let tempo_attivazione;
-export let caduta_iniziata;
-
-export let posizione_inizialex;
-export let posizione_inizialey;
-export let tempo_ricomparsa;
+let posizione_inizialey;
 
 export let img_cassa;
 export let img_piattaforma;
@@ -166,6 +156,7 @@ export function crea_layer(s, img) {
 function crea_identificatore(x, y) {
     return x + "_" + y;
 }
+
 
 export function crea_piuma(s, x_piuma, y_piuma) {
     piuma = [];
@@ -421,36 +412,41 @@ export function caduta(s, morte, piattaforma) {
 }
 
 export function muovi_piattaformacadente(s) {
-
     let tempo_attuale = PP.timers.get_time(s);
-
     for (let i = 0; i < piattaformacadente.length; i++) {
         let d = piattaformacadente[i];
-
         if (stato_piattaforma[i] === 1 && tempo_attuale - tempo_piattaforma[i] >= TEMPO_CADUTA) {
+
             PP.physics.set_immovable(d, false);
             PP.physics.set_velocity_y(d, VEL_CADUTA);
+
             stato_piattaforma[i] = 2;
         }
-
         if (stato_piattaforma[i] === 2 && d.geometry.y >= Y_FINE_CADUTA) {
+
             d.geometry.y = Y_FINE_CADUTA;
             PP.physics.set_velocity_y(d, 0);
             PP.physics.set_immovable(d, true);
+
             d.visibility.alpha = 0;
+
             tempo_piattaforma[i] = tempo_attuale;
             stato_piattaforma[i] = 3;
         }
-
         if (stato_piattaforma[i] === 3 && tempo_attuale - tempo_piattaforma[i] >= TEMPO_RICOMPARSA) {
+
             d.geometry.y = posizione_inizialey[i];
+
             d.visibility.alpha = 1;
+
             PP.physics.set_velocity_y(d, 0);
             PP.physics.set_immovable(d, true);
+
             stato_piattaforma[i] = 0;
         }
     }
 }
+
 
 export function crea_piano(s, x_piano, y_piano) {
     piano = [];
@@ -716,7 +712,6 @@ export function png_fogne(s, x, y) {
 
 
 export function carica_livellocantiere(s) {
-    img_cassa = PP.assets.image.load(s, "assets/images/cassa_colori.png");
     img_piattaforma = PP.assets.image.load(s, "assets/images/Sbarra di ferro.png");
     img_cassafissa = PP.assets.image.load(s, "assets/images/cassafissa.png");
     img_ruspa = PP.assets.image.load(s, "assets/images/muletto.png");
@@ -730,8 +725,8 @@ export function carica_livellocantiere(s) {
     img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");}
 
 export function carica_livellofogne(s) {
-    img_cassa = PP.assets.image.load(s, "assets/images/cassa_colori.png");
-    img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile2.png");
+    img_cassa = PP.assets.image.load(s, "assets/images/Cassa2.png");
+    img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile21.png");
     img_cassafissa = PP.assets.image.load(s, "assets/images/cassafissa.png");
     img_luce = PP.assets.image.load(s, "assets/images/immagine_luce.png")
     img_goccia = PP.assets.image.load(s, "assets/images/Goccia.png");

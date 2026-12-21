@@ -3,8 +3,8 @@ import { Y_TERRENO } from "./livello.js";
 const NERO = "0x000000";
 
 const X_MORTE = 200;
-const L_MORTE = 24;
-const A_MORTE = 42;
+const L_MORTE = 80;
+const A_MORTE = 137;
 
 const VEL_SALTO = 900;
 const VEL_CORSA = 600;

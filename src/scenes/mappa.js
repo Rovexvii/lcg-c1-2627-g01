@@ -15,20 +15,25 @@ let bottone_cantiere;
 let bottone_fogne;
 let bottone_banca;
 
-function preload(s) {}
+let img_mappa;
+
+function preload(s) {
+  img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta.png");
+}
 
 function create(s) {
-  PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 2, LARGHEZZA, ALTEZZA, NERO, 1);
+  let sfondo_mappa = PP.assets.image.add(s, img_mappa, LARGHEZZA / 2, ALTEZZA / 2, 0.5, 0.5);
   /* PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.8, L_MAPPA, A_MAPPA, NERO, 1); */
-  PP.shapes.text_styled_add(s, LARGHEZZA / 2, ALTEZZA / 14, "MAPPA", 48, FONT, "normal", BIANCO, null, 0.5, 0.5);
+  /* PP.shapes.text_styled_add(s, LARGHEZZA / 2, ALTEZZA / 14, "MAPPA", 48, FONT, "normal", BIANCO, null, 0.5, 0.5); */
 
   crea_bottonecantiere(s);
   crea_bottonefogne(s);
   crea_bottonebanca(s);
 }
 
+
 function crea_bottonecantiere(s) {
-  bottone_cantiere = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.5, L_BOTTONE, L_BOTTONE, BIANCO, 1);
+  bottone_cantiere = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.5, L_BOTTONE, L_BOTTONE, NERO, 1);
 
   PP.interactive.mouse.add(bottone_cantiere, "pointerdown", cantiere);
   PP.interactive.mouse.add(bottone_cantiere, "pointerover", evidenzia_cantiere);
@@ -38,7 +43,7 @@ function crea_bottonecantiere(s) {
 }
 
 function crea_bottonebanca(s) {
-  bottone_banca = PP.shapes.rectangle_add(s, LARGHEZZA / 1.5, ALTEZZA / 2.8, L_BOTTONE, L_BOTTONE, BIANCO, 1);
+  bottone_banca = PP.shapes.rectangle_add(s, LARGHEZZA / 1.5, ALTEZZA / 2.8, L_BOTTONE, L_BOTTONE, NERO, 1);
 
   PP.interactive.mouse.add(bottone_banca, "pointerdown", banca);
   PP.interactive.mouse.add(bottone_banca, "pointerover", evidenzia_banca);
@@ -48,7 +53,7 @@ function crea_bottonebanca(s) {
 }
 
 function crea_bottonefogne(s) {
-  bottone_fogne = PP.shapes.rectangle_add(s, LARGHEZZA / 2.6, ALTEZZA / 2.5, L_BOTTONE, L_BOTTONE, BIANCO, 1);
+  bottone_fogne = PP.shapes.rectangle_add(s, LARGHEZZA / 2.6, ALTEZZA / 2.5, L_BOTTONE, L_BOTTONE, NERO, 1);
 
   PP.interactive.mouse.add(bottone_fogne, "pointerdown", fogne);
   PP.interactive.mouse.add(bottone_fogne, "pointerover", evidenzia_fogne);

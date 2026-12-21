@@ -4,7 +4,7 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
     crea_luce, aggiorna_luce, crea_acqua, crea_item, crea_goccia, muovi_goccia, png_fogne} from "../livello.js";
-import { nuovo_livello, aggiorna_partita } from "../partita.js";
+import { nuovo_livello, aggiorna_partita, crea_hud } from "../partita.js";
 
 
 const X_CASSA = [2140, 4600];
@@ -76,6 +76,7 @@ function preload(s) {
     crea_luce(s);
     crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
+    crea_hud(s);
 }
 
 function update(s) {
