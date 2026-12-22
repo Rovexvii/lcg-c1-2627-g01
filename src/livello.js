@@ -719,7 +719,7 @@ export function carica_livellocantiere(s) {
     img_pedanamobile = PP.assets.image.load (s, "assets/images/Pedana_mobile2.png");
     img_piattaformacadente = PP.assets.image.load (s, "assets/images/ruggine.png");
     img_cantiere = PP.assets.image.load (s, "assets/images/sfondo_cantiere.png");
-    img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
+    img_piuma = PP.assets.image.load(s, "assets/images/Piuma_Blu.png");
     img_gru = PP.assets.image.load(s, "assets/images/gru.png");
     img_png_cantiere = PP.assets.image.load(s, "assets/images/PNGCantiere.png");
     img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");}
