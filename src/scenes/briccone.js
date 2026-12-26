@@ -28,6 +28,8 @@ const SCENA_FINALE_GUIDO = "finale_guido";
 const SCENA_FINALE_GAETANO = "finale_guido_gaetano";
 const SCENA_FINALE_COMPLETO = "finale_completo";
 
+const SCENA_EXTRA = "finale_piume";
+
 
 let bottone_esci;
 let bottone_verifica;
@@ -46,10 +48,12 @@ let backspace_precedente = false;
 let spazio_precedente = false;
 
 let img_briccone;
+let img_iconamappa;
 
 
 function preload(s) {
     img_briccone = PP.assets.image.load(s, "assets/images/briccone.png");
+    img_iconamappa = PP.assets.image.load(s, "assets/images/icona_mappa.png");
 }
 
 
@@ -117,120 +121,78 @@ function lampeggia_cursore(s) {
 
 
 function aggiorna_campo_soluzione(s) {
-
     if (campo_attivo) {
-
         for (let i = 0; i < TASTI.length; i++) {
-
             let premuto = PP.interactive.kb.is_key_down(s, TASTI[i]);
-
             if (premuto && !stato_tasti[i]) {
                 soluzione = soluzione + LETTERE[i];
-            }
+            } stato_tasti[i] = premuto;}
 
-            stato_tasti[i] = premuto;
-        }
-
-        let backspace = PP.interactive.kb.is_key_down(
-            s, PP.key_codes.BACKSPACE
-        );
+    let backspace = PP.interactive.kb.is_key_down(s, PP.key_codes.BACKSPACE);
 
         if (backspace && !backspace_precedente && soluzione.length > 0) {
             soluzione = soluzione.slice(0, -1);
         }
-
         backspace_precedente = backspace;
 
-        let spazio = PP.interactive.kb.is_key_down(
-            s, PP.key_codes.SPACE
-        );
+    let spazio = PP.interactive.kb.is_key_down(s, PP.key_codes.SPACE);
 
         if (spazio && !spazio_precedente) {
             soluzione = soluzione + " ";
         }
-
         spazio_precedente = spazio;
 
-        let testo_visibile = soluzione;
+    let testo_visibile = soluzione;
 
         if (cursore_visibile) {
             testo_visibile = testo_visibile + "|";
         }
-
         PP.shapes.text_change(testo_soluzione, testo_visibile);
     }
 }
 
 function crea_bottoneverifica(s) {
-
-    bottone_verifica = PP.shapes.rectangle_add(
-        s, LARGHEZZA / 2, ALTEZZA - 55, 220, 50, BLU, 1
-    );
-
-    testo_bottone = PP.shapes.text_styled_add(
-        s, LARGHEZZA / 2, ALTEZZA - 55,
-        "VERIFICA", 18, FONT, "normal", BIANCO, null, 0.5, 0.5
-    );
-
-    PP.interactive.mouse.add(
-        bottone_verifica, "pointerdown", verifica_soluzione
-    );
-
-    PP.interactive.mouse.add(
-        bottone_verifica, "pointerover", evidenzia_verifica
-    );
-
-    PP.interactive.mouse.add(
-        bottone_verifica, "pointerout", normale_verifica
-    );
+    bottone_verifica = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA - 55, 220, 50, BLU, 1);
+    testo_bottone = PP.shapes.text_styled_add(s, LARGHEZZA / 2, ALTEZZA - 55, "VERIFICA", 18, FONT, "normal", BIANCO, null, 0.5, 0.5);
+    PP.interactive.mouse.add(bottone_verifica, "pointerdown", verifica_soluzione);
+    PP.interactive.mouse.add(bottone_verifica, "pointerover", evidenzia_verifica);
+    PP.interactive.mouse.add(bottone_verifica, "pointerout", normale_verifica);
 
     normale_verifica(s);
 }
 
 
 function verifica_soluzione(s) {
-
     let risposta = soluzione.trim().replace(/ +/g, " ").toUpperCase();
-
     if (risposta === "GUIDO") {
-
         nuovo_livello(SCENA_FINALE_GUIDO);
-
     } else if (risposta === "GUIDO GAETANO") {
-
         nuovo_livello(SCENA_FINALE_GAETANO);
-
     } else if (risposta === "GUIDO GAETANO CAROTA") {
-
         nuovo_livello(SCENA_FINALE_COMPLETO);
-
     } else {
-
         nuovo_livello(SCENA_FINALE_ERRATO);
     }
 }
 
+export function controlla_finale_piume() {
+    if (piume_raccolte.length === 15) {
+        PP.scenes.start(SCENA_EXTRA);
+    }
+}
 
 function evidenzia_verifica(s) {
     bottone_verifica.visibility.alpha = 1;
 }
 
-
 function normale_verifica(s) {
     bottone_verifica.visibility.alpha = 0.6;
 }
 
-
-// PULSANTE PER USCIRE
-
 function crea_bottoneesci(s) {
-
-    bottone_esci = PP.shapes.rectangle_add(
-        s, LARGHEZZA - 65, ALTEZZA - 55, 50, 50, BLU, 1
-    );
+    bottone_esci = PP.assets.image.add(s, img_iconamappa, LARGHEZZA - 65, ALTEZZA - 55, 0.5, 0.5);
 
     PP.interactive.mouse.add(bottone_esci, "pointerdown", esci);
-    PP.interactive.mouse.add(bottone_esci, "pointerover", evidenzia);
     PP.interactive.mouse.add(bottone_esci, "pointerout", normale);
 
     normale(s);
@@ -241,14 +203,8 @@ function esci(s) {
     PP.scenes.start_overlay("mappa");
 }
 
-
-function evidenzia(s) {
-    bottone_esci.visibility.alpha = 1;
-}
-
-
 function normale(s) {
-    bottone_esci.visibility.alpha = 0.6;
+    bottone_esci.visibility.alpha = 1;
 }
 
 

@@ -41,11 +41,11 @@ export function crea_hud(s) {
   layer_hud = PP.layers.create(s);
   PP.layers.set_z_index(layer_hud, 2);
 
-  testo_piumeraccolte(s);
-  PP.layers.add_to_layer(layer_hud, testo_piume);
-
   crea_sfondo_testopiume(s);
   PP.layers.add_to_layer(layer_hud, sfondo_testopiume);
+
+  testo_piumeraccolte(s);
+  PP.layers.add_to_layer(layer_hud, testo_piume);
 
   crea_iconamappa(s);
   crea_iconainventario(s);
@@ -84,7 +84,6 @@ function crea_iconamappa(s) {
   PP.layers.add_to_layer(layer_hud, sfondo_iconamappa);
 
   PP.interactive.mouse.add(sfondo_iconamappa, "pointerdown", apri_mappa);
-  PP.interactive.mouse.add(sfondo_iconamappa, "pointerover", evidenzia_mappa);
   PP.interactive.mouse.add(sfondo_iconamappa, "pointerout", normale_mappa);
 
   normale_mappa(s);
@@ -99,11 +98,11 @@ function crea_iconainventario(s) {
   PP.layers.add_to_layer(layer_hud, sfondo_iconainventario);
 
   PP.interactive.mouse.add(sfondo_iconainventario, "pointerdown", apri_inventario);
-  PP.interactive.mouse.add(sfondo_iconainventario, "pointerover", evidenzia_inventario);
   PP.interactive.mouse.add(sfondo_iconainventario, "pointerout", normale_inventario);
 
   normale_inventario(s);
 }
+
 
 function apri_mappa(s) {
   PP.scenes.start_overlay("mappa");
@@ -113,20 +112,12 @@ function apri_inventario(s) {
   PP.scenes.start_overlay("inventario");
 }
 
-function evidenzia_mappa(s) {
-  sfondo_iconamappa.visibility.alpha = 1;
-}
-
-function evidenzia_inventario(s) {
+function normale_inventario(s) {
   sfondo_iconainventario.visibility.alpha = 1;
 }
 
-function normale_inventario(s) {
-  sfondo_iconainventario.visibility.alpha = 0.6;
-}
-
 function normale_mappa(s) {
-  sfondo_iconamappa.visibility.alpha = 0.6;
+  sfondo_iconamappa.visibility.alpha = 1;
 }
 
 export function aggiorna_partita(s) {
