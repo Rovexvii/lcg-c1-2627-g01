@@ -144,6 +144,11 @@ export let img_tubo;
 export let img_terreno = [];
 export let immagini_terreno;
 export let img_terreno_cantiere;
+export let img_murodx1;
+export let img_murosx1;
+export let img_sfondocantiere;
+export let img_palazzi;
+export let img_cartello;
 
 
 export function crea_layer(s, img) {
@@ -165,6 +170,9 @@ export function crea_piuma(s, x_piuma, y_piuma) {
         if (piume_raccolte.indexOf(id) === -1) {
             let u = PP.assets.image.add(s, img_piuma, x_piuma[i], y_piuma[i], 0.5, 0.5);
             piuma.push(u);
+
+            u.geometry.scale_x = 1.5;
+            u.geometry.scale_y = 1.5;
 
             PP.physics.add(s, u, PP.physics.type.STATIC);
             PP.physics.add_overlap_f(s, morte, u, raccogli_piuma);
@@ -196,6 +204,26 @@ function raccogli_item(s, morte, item) {
     item.visibility.alpha = 0;
     /*PP.assets.destroy(item);*/
     nuovo_livello("indizio");
+}
+
+export function crea_sfondocantiere(s) {
+    let sfondo_cantiere = PP.assets.image.add(s, img_sfondocantiere, 1650, -750, 0.5, 0.5);
+
+    sfondo_cantiere.geometry.scale_x = 3.7;
+    sfondo_cantiere.geometry.scale_y = 3.7;
+}
+
+export function crea_palazzi(s) {
+    let palazzi= PP.assets.image.add(s, img_palazzi, 1500, -850, 0.5, 0.5);
+
+    palazzi.geometry.scale_x = 3;
+    palazzi.geometry.scale_y = 3;
+}
+
+export function crea_cartello(s) {
+    let cartello = PP.assets.image.add(s, img_cartello, 1700, 450, 0.5, 0.5);
+        cartello.geometry.scale_x = 2.5;
+        cartello.geometry.scale_y = 2.5;
 }
 
 
@@ -240,7 +268,6 @@ export function crea_terreno_cantiere(s, x, y, larghezza, altezza) {
         0
     );
 
-    // Aggiunge la fisica statica
     PP.physics.add(s, t, PP.physics.type.STATIC);
 
     terreno = [t];
@@ -284,7 +311,11 @@ export function crea_cantiere(s) {
 export function muro_sx(s, x_murosx, y_murosx) {
     murosx = [];
     for (let i = 0; i < x_murosx.length; i++) {
-        let r = PP. shapes.rectangle_add(s, x_murosx[i], y_murosx[i], L_MURO, A_MURO, ROSSO, 1);
+        let r = PP. assets.image.add(s, img_murosx1, x_murosx[i], y_murosx[i], 0.5, 0.5);
+
+        r.geometry.scale_x = 1.5;
+        r.geometry.scale_y = 1.5;
+
         murosx.push(r);
     }
     for (let i = 0; i < murosx.length; i++) {
@@ -296,7 +327,11 @@ export function muro_sx(s, x_murosx, y_murosx) {
 export function muro_dx(s, x_murodx, y_murodx) {
     murodx = [];
     for (let i = 0; i < x_murodx.length; i++) {
-        let f = PP. shapes.rectangle_add(s, x_murodx[i], y_murodx[i], L_MURO, A_MURO, ROSSO, 1);
+        let f = PP. assets.image.add(s, img_murodx1, x_murodx[i], y_murodx[i], 0.5, 0.5);
+
+        f.geometry.scale_x = 1.5;
+        f.geometry.scale_y = 1.5;
+
         murodx.push(f);
     }
     for (let i = 0; i < murodx.length; i++) {
@@ -304,6 +339,7 @@ export function muro_dx(s, x_murodx, y_murodx) {
         PP.physics.add_collider(s, morte, murodx[i]);
     }
 }
+
 
 export function crea_piattaforma(s, x_piattaforma, y_piattaforma) {
     piattaforma = [];
@@ -718,11 +754,16 @@ export function carica_livellocantiere(s) {
     img_ruspaalto = PP.assets.image.load(s, "assets/images/Ruspa_alto.png");
     img_pedanamobile = PP.assets.image.load (s, "assets/images/Pedana_mobile2.png");
     img_piattaformacadente = PP.assets.image.load (s, "assets/images/ruggine.png");
-    img_cantiere = PP.assets.image.load (s, "assets/images/sfondo_cantiere.png");
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma_Blu.png");
     img_gru = PP.assets.image.load(s, "assets/images/gru.png");
     img_png_cantiere = PP.assets.image.load(s, "assets/images/PNGCantiere.png");
-    img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");}
+    img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");
+    img_murodx1 = PP.assets.image.load(s, "assets/images/muro_dx1.png");
+    img_murosx1 = PP.assets.image.load(s, "assets/images/muro_sx1.png");
+    img_sfondocantiere = PP.assets.image.load(s, "assets/images/sfondo_cantiere.png")
+    img_palazzi = PP.assets.image.load(s, "assets/images/palazzi.png");
+    img_cartello = PP.assets.image.load(s, "assets/images/cartellone_cantiere.png");
+}
 
 export function carica_livellofogne(s) {
     img_cassa = PP.assets.image.load(s, "assets/images/Cassa2.png");
@@ -735,6 +776,7 @@ export function carica_livellofogne(s) {
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_png_fogne = PP.assets.image.load(s, "assets/images/PNGFogne.png");
     img_tubo = PP.assets.image.load(s, "assets/images/tubo.png");
+
 
     img_terreno = [];
 
