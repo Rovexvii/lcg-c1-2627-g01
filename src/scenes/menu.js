@@ -23,11 +23,13 @@ let sfondo_bottonecrediti;
 let img_sfondocopertina;
 let img_sfondobottonestoria
 let img_sfondobottonecrediti
+let img_sfondobottonegioca;
 
 function preload(s) {
     img_sfondocopertina = PP.assets.image.load(s, "assets/images/sfondo_copertina.PNG");
     img_sfondobottonestoria = PP.assets.image.load(s, "assets/images/bottone_storia.png");
     img_sfondobottonecrediti = PP.assets.image.load(s, "assets/images/bottone_crediti.png");
+    img_sfondobottonegioca = PP.assets.image.load(s, "assets/images/bottone_gioca.png");
 }
 
 function create(s) {
@@ -48,51 +50,51 @@ function crea_sfondocopertina(s) {
 }*/
 
 function crea_bottone(s) {
-    sfondo_bottone = PP.shapes.rectangle_add(s,
-    X_BOTTONI, Y_GIOCA,
-    L_BOTTONE, A_BOTTONE, BLU, 1);
+    sfondo_bottone = PP.assets.image.add(
+        s, img_sfondobottonegioca, X_BOTTONI, Y_GIOCA, 0.5, 0.5
+    );
 
-    bottone = PP.shapes.text_styled_add(s,
+    /*bottone = PP.shapes.text_styled_add(s,
         X_BOTTONI, Y_GIOCA, " GIOCA ",
-        32, FONT, "normal", BIANCO, null, 0.5, 0.5);
+        32, FONT, "normal", BIANCO, null, 0.5, 0.5);*/
 
-  PP.interactive.mouse.add(sfondo_bottone, "pointerdown", gioca);
-  PP.interactive.mouse.add(sfondo_bottone, "pointerover", evidenzia);
-  PP.interactive.mouse.add(sfondo_bottone, "pointerout", normale);
+    PP.interactive.mouse.add(sfondo_bottone, "pointerdown", gioca);
+    PP.interactive.mouse.add(sfondo_bottone, "pointerover", evidenzia);
+    PP.interactive.mouse.add(sfondo_bottone, "pointerout", normale);
 
-  normale(s);
+    normale(s);
 }
 
 function crea_bottonestoria(s) {
-    sfondo_bottonestoria = PP.shapes.rectangle_add(s,
-    X_BOTTONI, Y_STORIA,
-    L_BOTTONE, A_BOTTONE, BLU, 1);
+    sfondo_bottonestoria = PP.assets.image.add(
+        s, img_sfondobottonestoria, X_BOTTONI, Y_STORIA, 0.5, 0.5
+    );
 
-    bottone_storia = PP.shapes.text_styled_add(s,
-    X_BOTTONI, Y_STORIA, " STORIA ",
-    32, FONT, "normal", BIANCO, null, 0.5, 0.5);
+    /*bottone_storia = PP.shapes.text_styled_add(s,
+        X_BOTTONI, Y_STORIA, " STORIA ",
+        32, FONT, "normal", BIANCO, null, 0.5, 0.5);*/
 
-  PP.interactive.mouse.add(sfondo_bottonestoria, "pointerdown", storia);
-  PP.interactive.mouse.add(sfondo_bottonestoria, "pointerover", evidenzia_storia);
-  PP.interactive.mouse.add(sfondo_bottonestoria, "pointerout", normale_storia);
+    PP.interactive.mouse.add(sfondo_bottonestoria, "pointerdown", storia);
+    PP.interactive.mouse.add(sfondo_bottonestoria, "pointerover", evidenzia_storia);
+    PP.interactive.mouse.add(sfondo_bottonestoria, "pointerout", normale_storia);
 
-  normale_storia(s);
+    normale_storia(s);
 }
 
 function crea_bottonecrediti(s) {
-    sfondo_bottonecrediti = PP.assets.imeges.add(s,
-    X_BOTTONI, Y_CREDITI,
-    L_BOTTONE, A_BOTTONE, BLU, 1);
+    sfondo_bottonecrediti = PP.assets.image.add(
+        s, img_sfondobottonecrediti, X_BOTTONI, Y_CREDITI, 0.5, 0.5
+    );
 
-    bottone_crediti = PP.shapes.text_styled_add(s,
-    X_BOTTONI, Y_CREDITI, " CREDITI ",
-    32, FONT, "normal", BIANCO, null, 0.5, 0.5);
+    /*bottone_crediti = PP.shapes.text_styled_add(s,
+        X_BOTTONI, Y_CREDITI, " CREDITI ",
+        32, FONT, "normal", BIANCO, null, 0.5, 0.5);*/
 
-  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerdown", crediti);
-  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerover", evidenzia_crediti);
-  PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerout", normale_crediti);
+    PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerdown", crediti);
+    PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerover", evidenzia_crediti);
+    PP.interactive.mouse.add(sfondo_bottonecrediti, "pointerout", normale_crediti);
 
-  normale_crediti(s);
+    normale_crediti(s);
 }
 
 
@@ -114,7 +116,7 @@ function evidenzia(s) {
 }
 
 function normale(s) {
-    sfondo_bottone.visibility.alpha = 0.01;
+    sfondo_bottone.visibility.alpha = 0.8;
 }
 
 function evidenzia_storia(s) {
@@ -122,7 +124,7 @@ function evidenzia_storia(s) {
 }
 
 function normale_storia(s) {
-    sfondo_bottonestoria.visibility.alpha = 0.01;
+    sfondo_bottonestoria.visibility.alpha = 0.8;
 }
 
 function evidenzia_crediti(s) {
@@ -130,7 +132,7 @@ function evidenzia_crediti(s) {
 }
 
 function normale_crediti(s) {
-    sfondo_bottonecrediti.visibility.alpha = 0.01;
+    sfondo_bottonecrediti.visibility.alpha = 0.8;
 }
 
 function update(s) {}
