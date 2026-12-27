@@ -16,9 +16,11 @@ let bottone_fogne;
 let bottone_banca;
 
 let img_mappa;
+let img_iconabanca;
 
 function preload(s) {
   img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta.png");
+  img_iconabanca = PP.assets.image.load(s, "assets/images/icona_banca.png");
 }
 
 function create(s) {
@@ -43,7 +45,7 @@ function crea_bottonecantiere(s) {
 }
 
 function crea_bottonebanca(s) {
-  bottone_banca = PP.shapes.rectangle_add(s, LARGHEZZA / 1.5, ALTEZZA / 2.8, L_BOTTONE, L_BOTTONE, NERO, 1);
+  bottone_banca = PP.assets.image.add(s, img_iconabanca, LARGHEZZA / 1.5, ALTEZZA / 2.8, 0.5, 0.5 );
 
   PP.interactive.mouse.add(bottone_banca, "pointerdown", banca);
   PP.interactive.mouse.add(bottone_banca, "pointerover", evidenzia_banca);

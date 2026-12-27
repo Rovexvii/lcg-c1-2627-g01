@@ -24,6 +24,8 @@ let img_sfondocopertina;
 
 function preload(s) {
     img_sfondocopertina = PP.assets.image.load(s, "assets/images/sfondo_copertina.PNG");
+    img_sfondobottonestoria = PP.assets.image.load(s, "assets/images/sfondo_bottone_storia.png");
+    img_sfondobottonecrediti = PP.assets.image.load(s, "assets/images/sfondo_bottone_crediti.png");
 }
 
 function create(s) {
@@ -76,7 +78,7 @@ function crea_bottonestoria(s) {
 }
 
 function crea_bottonecrediti(s) {
-    sfondo_bottonecrediti = PP.shapes.rectangle_add(s,
+    sfondo_bottonecrediti = PP.assets.imeges.add(s,
     X_BOTTONI, Y_CREDITI,
     L_BOTTONE, A_BOTTONE, BLU, 1);
 
