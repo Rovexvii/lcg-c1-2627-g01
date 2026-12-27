@@ -739,7 +739,12 @@ export function carica_livellofogne(s) {
     img_terreno = [];
 
     img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno1.png"));
-    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno2.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno5.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno3.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno4.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno5.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno6.png"));
+    img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno7.png"));
 
 }
 
