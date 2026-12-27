@@ -21,11 +21,13 @@ let sfondo_bottonestoria;
 let sfondo_bottonecrediti;
 
 let img_sfondocopertina;
+let img_sfondobottonestoria
+let img_sfondobottonecrediti
 
 function preload(s) {
     img_sfondocopertina = PP.assets.image.load(s, "assets/images/sfondo_copertina.PNG");
-    img_sfondobottonestoria = PP.assets.image.load(s, "assets/images/sfondo_bottone_storia.png");
-    img_sfondobottonecrediti = PP.assets.image.load(s, "assets/images/sfondo_bottone_crediti.png");
+    img_sfondobottonestoria = PP.assets.image.load(s, "assets/images/bottone_storia.png");
+    img_sfondobottonecrediti = PP.assets.image.load(s, "assets/images/bottone_crediti.png");
 }
 
 function create(s) {
