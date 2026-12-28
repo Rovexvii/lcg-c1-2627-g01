@@ -5,8 +5,8 @@ import { Y_TERRENO, terreno, crea_camera, carica_livellobanca, crea_blocco, crea
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 
-const X_PIUMA = [2000, 4950, 2500, 1520, 2800];
-const Y_PIUMA = [100, -200, 450, 335, -350];
+const X_PIUMA = [3175, 2500, 1650, 1210, 1460];
+const Y_PIUMA = [560, 400, 250, 475, 730];
 
 const X_ITEM = [3410];
 const Y_ITEM = [560];

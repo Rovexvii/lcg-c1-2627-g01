@@ -31,14 +31,14 @@ const L_TERRENO = [4000];
 const X_CASSAFISSA = [3130];
 const Y_CASSAFISSA = [-345];
 
-const X_PIUMA = [100, 2300, 2000];
-const Y_PIUMA = [-1200, 180, -650];
+const X_PIUMA = [100, 2225, 2000, 1100, 1200];
+const Y_PIUMA = [-1200, 180, -650, -1030, -150];
 
 const X_ITEM = [(L_CANTIERE * 0.6) + 170];
 const Y_ITEM = [-1350];
 
 const X_PIATTAFORMAMOBILE = [2200, 500, 100, 1250];
-const Y_PIATTAFORMAMOBILE = [-300, -600, -800, -650];
+const Y_PIATTAFORMAMOBILE = [-280, -600, -800, -665];
 
 const X_PIATTAFORMAMOBILEX = [1725, 1750];
 const Y_PIATTAFORMAMOBILEX = [-50, -500];

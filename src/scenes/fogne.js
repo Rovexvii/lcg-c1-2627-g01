@@ -48,7 +48,7 @@ const SCALA_X_TERRENO = [4, 4, 4, 4, 4, 4, 4, 4];
 const SCALA_Y_TERRENO = [3, 3, 3, 3, 3, 3, 3, 3];
 
 const X_PIATTAFORMAMOBILE = [3800, 3850];
-const Y_PIATTAFORMAMOBILE = [350, -120];
+const Y_PIATTAFORMAMOBILE = [340, -120];
 
 const X_PEDANA = [4875, 2890];
 const Y_PEDANA = [80, 835];

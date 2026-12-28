@@ -7,7 +7,7 @@ const ROSSO = "0xFF0000";
 const GIALLO = "0xFFFF00";
 const BLU = "0x0000FF";
 
-const VEL_PIATTAFORMA = [100, 70, 100, 120];
+const VEL_PIATTAFORMA = [120, 120, 80, 115];
 const VEL_PIATTAFORMAX = [150, 120];
 const ESCURSIONE = 130;
 const ESCURSIONEX = 200;
