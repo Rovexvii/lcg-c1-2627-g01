@@ -1,15 +1,14 @@
 import { morte, crea_mortebanca, muovi_morte, animazione, anima_morte, frena, carica_morte, ss_morte } from "../morte.js";
 import { Y_TERRENO, terreno, crea_camera, carica_livellobanca, crea_blocco, crea_bloccoy, crea_sfondobanca,
-    crea_piuma, crea_item
- } from "../livello.js";
+    crea_piuma, crea_item, png_banca, crea_vetro} from "../livello.js";
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 
 const X_PIUMA = [2000, 4950, 2500, 1520, 2800];
 const Y_PIUMA = [100, -200, 450, 335, -350];
 
-const X_ITEM = [4850];
-const Y_ITEM = [525];
+const X_ITEM = [3410];
+const Y_ITEM = [560];
 
 const X_BLOCCO = [2200, 2400, 2600, 2800, 3000, 2000, 3200, 3400, 3600, 1954,
                   3600, 3400, 3200, 3125,
@@ -59,6 +58,9 @@ function preload(s) {
 }
 
 function create(s) {
+
+    png_banca(s, 2250, 575)
+    crea_vetro(s)
     crea_sfondobanca(s);
     crea_mortebanca(s, ss_morte, terreno, Y_TERRENO);
     crea_camera(s);
@@ -67,6 +69,8 @@ function create(s) {
     crea_hud(s);
     crea_blocco(s, X_BLOCCO, Y_BLOCCO);
     crea_bloccoy(s, X_BLOCCOY, Y_BLOCCOY);
+
+
     
 }
 

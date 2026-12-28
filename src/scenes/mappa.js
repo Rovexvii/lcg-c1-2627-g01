@@ -70,11 +70,11 @@ function banca(s) {
 }
 
 function evidenzia_banca(s) {
-  bottone_banca.visibility.alpha = 2;
+  bottone_banca.visibility.alpha = 1;
 }
 
 function normale_banca(s) {
-  bottone_banca.visibility.alpha = 0.5;
+  bottone_banca.visibility.alpha = 0.8;
 }
 
 function fogne(s) {
@@ -83,11 +83,11 @@ function fogne(s) {
 }
 
 function evidenzia_fogne(s) {
-  bottone_fogne.visibility.alpha = 2;
+  bottone_fogne.visibility.alpha = 1;
 }
 
 function normale_fogne(s) {
-  bottone_fogne.visibility.alpha = 0.5;
+  bottone_fogne.visibility.alpha = 0.8;
 }
 
 function cantiere(s) {
@@ -96,11 +96,11 @@ function cantiere(s) {
 }
 
 function evidenzia_cantiere(s) {
-  bottone_cantiere.visibility.alpha = 2;
+  bottone_cantiere.visibility.alpha = 1;
 }
 
 function normale_cantiere(s) {
-  bottone_cantiere.visibility.alpha = 0.5;
+  bottone_cantiere.visibility.alpha = 0.8;
 }
 
 function update(s) {

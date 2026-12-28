@@ -55,6 +55,7 @@ const L_ACQUA2 = 63;
 
 const A_GOCCIA = 14;
 const VEL_GOCCIA = 90;
+const DISTANZA_GOCCIA = 370;
 
 const RITARDO_GOCCIA = 1250;
 const RITARDO_GOCCIA2 = 2250;
@@ -103,6 +104,7 @@ export let bloccoy;
 
 export let png_c;
 export let png_f;
+export let png_b;
 
 export let goccia;
 export let posizione_goccia;
@@ -142,6 +144,7 @@ export let ss_acqua;
 export let ss_acqua2;
 export let img_png_cantiere;
 export let img_png_fogne;
+export let img_png_banca;
 export let img_tubo;
 export let img_terreno = [];
 export let immagini_terreno;
@@ -155,6 +158,7 @@ export let img_sfondofogne;
 export let img_partebassa;
 export let img_cassadoppia;
 export let img_sfondobanca;
+export let img_vetro;
 
 
 export function crea_layer(s, img) {
@@ -253,6 +257,15 @@ export function crea_sfondobanca(s) {
 
     sfondo_banca.geometry.scale_x = 2.1;
     sfondo_banca.geometry.scale_y = 2.1;
+}
+
+export function crea_vetro(s) {
+    let vetro = PP.assets.image.add(s, img_vetro, 2500, 500, 0.5, 0.5);
+
+    vetro.geometry.scale_x = 2.1;
+    vetro.geometry.scale_y = 2.1;
+
+    vetro.visibility.alpha = 0.5;
 }
 
 export function crea_sfondofogne(s){
@@ -721,15 +734,17 @@ export function muovi_goccia(s) {
 
             g.geometry.y = posizione_goccia[i];
             g.visibility.alpha = 1;
+
             goccia_attiva[i] = true;
 
             tempo_goccia[i] += CICLO_ACQUA;
         }
 
         if (goccia_attiva[i] === true) {
+
             g.geometry.y += VEL_GOCCIA / 60;
 
-            if (g.geometry.y > Y_TERRENO + 200) {
+            if (g.geometry.y > posizione_goccia[i] + DISTANZA_GOCCIA) {
                 g.visibility.alpha = 0;
                 goccia_attiva[i] = false;
             }
@@ -820,6 +835,13 @@ export function png_fogne(s, x, y) {
     png_f = PP.assets.image.add(s, img_png_fogne, x, y, 0.5, 0.5);
 }
 
+export function png_banca(s, x, y) {
+    png_b = PP.assets.image.add(s, img_png_banca, x, y, 0.5, 0.5);
+
+    png_b.geometry.scale_x = 0.4;
+    png_b.geometry.scale_y = 0.4;
+}
+
 
 export function carica_livellocantiere(s) {
     img_piattaforma = PP.assets.image.load(s, "assets/images/Sbarra di ferro.png");
@@ -871,6 +893,9 @@ export function carica_livellofogne(s) {
 export function carica_livellobanca(s) {
     img_sfondobanca = PP.assets.image.load(s, "assets/images/Banca.png");
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
+    img_png_banca = PP.assets.image.load(s, "assets/images/PNGbanca.png");
+    img_vetro = PP.assets.image.load(s, "assets/images/vetro.png");
+
 }
 
 export function crea_camera(s) {
@@ -883,4 +908,19 @@ export function crea_camera(s) {
 
 export function crea_attrito (s, attrito) {
     for ( let i = 0; i < terreno.length; i++) {PP.physics.add_collider_f(s, morte, terreno [i], attrito);}
+}
+
+const TASTO_INTERAZIONE = PP.key_codes.E;
+
+export function controlla_png_cantiere(s) {
+
+    // Controlla se Morte è vicina al PNG
+    let vicino =
+        Math.abs(morte.geometry.x - png_c.geometry.x) < 150 &&
+        Math.abs(morte.geometry.y - png_c.geometry.y) < 160;
+
+    // Se è vicina e preme E, apre i dialoghi
+    if (vicino && PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
+        PP.scenes.start_overlay("dialoghi");
+    }
 }
