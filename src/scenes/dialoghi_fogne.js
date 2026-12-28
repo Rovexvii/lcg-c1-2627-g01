@@ -4,7 +4,13 @@ let indice_dialogo = 0;
 
 const DIALOGHI_FOGNE = [
     "assets/images/dialoghi_fogne.png",
-    "assets/images/dialoghi_fogne1.png"
+    "assets/images/dialoghi_fogne1.png",
+    "assets/images/dialoghi_fogne2.png",
+    "assets/images/dialoghi_fogne3.png",
+    "assets/images/dialoghi_fogne4.png",
+    "assets/images/dialoghi_fogne5.png",
+    "assets/images/dialoghi_fogne6.png",
+
 ];
 
 function preload(s) {
@@ -28,6 +34,9 @@ function mostra_dialogo(s) {
         0.5
     );
 
+    immagine_dialogo.geometry.scale_x = 4;
+    immagine_dialogo.geometry.scale_y = 4;
+
     PP.interactive.mouse.add(immagine_dialogo, "pointerdown", () => {
         prossimo_dialogo(s);
     });
@@ -35,6 +44,9 @@ function mostra_dialogo(s) {
 
 function prossimo_dialogo(s) {
     indice_dialogo++;
+
+    // Elimina l'immagine attualmente visualizzata
+    immagine_dialogo.ph_obj.destroy();
 
     if (indice_dialogo >= DIALOGHI_FOGNE.length) {
         PP.scenes.stop_overlay();

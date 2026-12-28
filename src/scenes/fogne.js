@@ -4,7 +4,8 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
     crea_luce, aggiorna_luce, crea_acqua, crea_item, crea_goccia, muovi_goccia, png_fogne,
-    crea_sfondofogne, crea_partebassa2, crea_partebassa1, crea_blocco, crea_bloccoy, crea_cassadoppia} from "../livello.js";
+    crea_sfondofogne, crea_partebassa2, crea_partebassa1, crea_blocco, crea_bloccoy, crea_cassadoppia,
+    controlla_png_fogne} from "../livello.js";
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 
@@ -95,6 +96,7 @@ function preload(s) {
 
 function update(s) {
     muovi_morte(s);
+    controlla_png_fogne(s);
     ferma_cassa ();
     muovi_piattaforma(s);
     anima_morte();

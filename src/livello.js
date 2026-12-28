@@ -896,10 +896,11 @@ export function carica_livellofogne(s) {
 
 export function carica_livellobanca(s) {
     img_sfondobanca = PP.assets.image.load(s, "assets/images/Banca.png");
-    img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
+    img_piuma = PP.assets.image.load(s, "assets/images/piuma_verde.png");
     img_png_banca = PP.assets.image.load(s, "assets/images/PNGbanca.png");
     img_vetro = PP.assets.image.load(s, "assets/images/vetro.png");
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
+    img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile21.png");
 
 }
 
@@ -927,5 +928,31 @@ export function controlla_png_cantiere(s) {
     // Se è vicina e preme E, apre i dialoghi
     if (vicino && PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
         PP.scenes.start_overlay("dialoghi");
+    }
+}
+
+export function controlla_png_fogne(s) {
+
+    // Controlla se Morte è vicina al PNG
+    let vicino =
+        Math.abs(morte.geometry.x - png_f.geometry.x) < 150 &&
+        Math.abs(morte.geometry.y - png_f.geometry.y) < 160;
+
+    // Se è vicina e preme E, apre i dialoghi
+    if (vicino && PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
+        PP.scenes.start_overlay("dialoghi_fogne");
+    }
+}
+
+export function controlla_png_banca(s) {
+
+    // Controlla se Morte è vicina al PNG
+    let vicino =
+        Math.abs(morte.geometry.x - png_b.geometry.x) < 150 &&
+        Math.abs(morte.geometry.y - png_b.geometry.y) < 160;
+
+    // Se è vicina e preme E, apre i dialoghi
+    if (vicino && PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
+        PP.scenes.start_overlay("dialoghi_banca");
     }
 }
