@@ -152,6 +152,13 @@ export function controlla_inventario(s) {
 
 }
 
+export function azzera_partita() {
+  piume_raccolte.length = 0;
+  item_raccolti.length = 0;
+  contatore_piume = 0;
+  livello_attesa = null;
+}
+
 export function nuovo_livello(livello) {
   PP.game_state.set_variable("livello", livello);
   PP.game_state.set_variable("checkpoint", X_PARTENZA);

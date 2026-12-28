@@ -25,10 +25,8 @@ const LETTERE = [
 
 const SCENA_FINALE_ERRATO = "finale_errato";
 const SCENA_FINALE_GUIDO = "finale_guido";
-const SCENA_FINALE_GAETANO = "finale_guido_gaetano";
+const SCENA_FINALE_GAETANO = "finale_guidogaetano";
 const SCENA_FINALE_COMPLETO = "finale_completo";
-
-const SCENA_EXTRA = "finale_piume";
 
 
 let bottone_esci;
@@ -61,41 +59,34 @@ function create(s) {
     soluzione = "";
     campo_attivo = false;
     cursore_visibile = true;
-
     stato_tasti = [];
     backspace_precedente = false;
     spazio_precedente = false;
-
     let sfondo_briccone = PP.assets.image.add(
         s, img_briccone, LARGHEZZA / 2, ALTEZZA / 2, 0.5, 0.5
     );
-
     sfondo_briccone.geometry.scale_x = 6;
     sfondo_briccone.geometry.scale_y = 6;
 
-    crea_campo_soluzione(s);
+    crea_camposoluzione(s);
     crea_bottoneverifica(s);
     crea_bottoneesci(s);
 }
 
 
-function crea_campo_soluzione(s) {
-
+function crea_camposoluzione(s) {
     campo_soluzione = PP.shapes.rectangle_add(
         s, LARGHEZZA / 2, ALTEZZA - 140, 450, 60, BIANCO, 1
     );
-
     testo_placeholder = PP.shapes.text_styled_add(
         s, LARGHEZZA / 2 - 210, ALTEZZA - 140,
         "DIGITA LA SOLUZIONE", 18, FONT, "normal",
         "0x888888", null, 0, 0.5
     );
-
     testo_soluzione = PP.shapes.text_styled_add(
         s, LARGHEZZA / 2 - 210, ALTEZZA - 140,
         "", 18, FONT, "normal", NERO, null, 0, 0.5
     );
-
     PP.interactive.mouse.add(
         campo_soluzione, "pointerdown", attiva_campo
     );
@@ -113,7 +104,6 @@ function attiva_campo(s) {
 
 
 function lampeggia_cursore(s) {
-
     if (campo_attivo) {
         cursore_visibile = !cursore_visibile;
     }
@@ -129,21 +119,18 @@ function aggiorna_campo_soluzione(s) {
             } stato_tasti[i] = premuto;}
 
     let backspace = PP.interactive.kb.is_key_down(s, PP.key_codes.BACKSPACE);
-
         if (backspace && !backspace_precedente && soluzione.length > 0) {
             soluzione = soluzione.slice(0, -1);
         }
         backspace_precedente = backspace;
 
     let spazio = PP.interactive.kb.is_key_down(s, PP.key_codes.SPACE);
-
         if (spazio && !spazio_precedente) {
             soluzione = soluzione + " ";
         }
         spazio_precedente = spazio;
 
     let testo_visibile = soluzione;
-
         if (cursore_visibile) {
             testo_visibile = testo_visibile + "|";
         }
@@ -172,12 +159,6 @@ function verifica_soluzione(s) {
         nuovo_livello(SCENA_FINALE_COMPLETO);
     } else {
         nuovo_livello(SCENA_FINALE_ERRATO);
-    }
-}
-
-export function controlla_finale_piume() {
-    if (piume_raccolte.length === 15) {
-        PP.scenes.start(SCENA_EXTRA);
     }
 }
 
