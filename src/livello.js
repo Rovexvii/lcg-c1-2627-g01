@@ -98,6 +98,8 @@ export let pedana;
 export let luce;
 export let fogne;
 export let tempo_inizio_acqua;
+export let blocco;
+export let bloccoy;
 
 export let png_c;
 export let png_f;
@@ -149,6 +151,9 @@ export let img_murosx1;
 export let img_sfondocantiere;
 export let img_palazzi;
 export let img_cartello;
+export let img_sfondofogne;
+export let img_partebassa;
+export let img_cassadoppia;
 
 
 export function crea_layer(s, img) {
@@ -188,6 +193,35 @@ function raccogli_piuma(s, morte, piuma) {
     }
 }
 
+export function crea_blocco(s, x_blocco, y_blocco) {
+    blocco = [];
+
+    for (let i = 0; i < x_blocco.length; i++) {
+        let bl = PP.shapes.rectangle_add(s, x_blocco[i], y_blocco[i], 200, 1, GIALLO, 0);
+        blocco.push(bl);
+    }
+
+    for (let i = 0; i < blocco.length; i++) {
+        PP.physics.add(s, blocco[i], PP.physics.type.STATIC);
+        PP.physics.add_collider(s, morte, blocco[i]);
+    }
+}
+
+export function crea_bloccoy(s, x_bloccoy, y_bloccoy) {
+    bloccoy = [];
+
+    for (let i = 0; i < x_bloccoy.length; i++) {
+        let bly = PP.shapes.rectangle_add(s, x_bloccoy[i], y_bloccoy[i], 1, 200, ROSSO, 0);
+        bloccoy.push(bly);
+    }
+
+    for (let i = 0; i < bloccoy.length; i++) {
+        PP.physics.add(s, bloccoy[i], PP.physics.type.STATIC);
+        PP.physics.add_collider(s, morte, bloccoy[i]);
+    }
+}
+
+
 export function crea_item(s, x_item, y_item) {
     item = [];
 
@@ -213,12 +247,35 @@ export function crea_sfondocantiere(s) {
     sfondo_cantiere.geometry.scale_y = 3.7;
 }
 
+export function crea_sfondofogne(s){
+    let sfondo_fogne = PP.assets.image.add(s, img_sfondofogne, 2800, -225, 0.5, 0.5);
+
+    sfondo_fogne.geometry.scale_x = 3.7;
+    sfondo_fogne.geometry.scale_y = 3.7;
+}
+
+export function crea_partebassa1(s) {
+    let partebassa = PP.assets.image.add(s, img_partebassa, 4087, 675, 0.5, 0.5);
+
+    partebassa.geometry.scale_x = 4.5;
+    partebassa.geometry.scale_y = 4.4;
+}
+
+export function crea_partebassa2(s) {
+    let partebassa = PP.assets.image.add(s, img_partebassa, 2465, 700, 0.5, 0.5);
+
+    partebassa.geometry.scale_x = 3.5;
+    partebassa.geometry.scale_y = 3.5;
+}
+
+
 export function crea_palazzi(s) {
     let palazzi= PP.assets.image.add(s, img_palazzi, 1500, -850, 0.5, 0.5);
 
     palazzi.geometry.scale_x = 3;
     palazzi.geometry.scale_y = 3;
 }
+
 
 export function crea_cartello(s) {
     let cartello = PP.assets.image.add(s, img_cartello, 1700, 450, 0.5, 0.5);
@@ -526,6 +583,15 @@ export function crea_cassafissa(s, x_cassafissa, y_cassafissa) {
     }
 }
 
+export function crea_cassadoppia(s){
+    let cassadoppia = PP.assets.image.add(s, img_cassadoppia, 1840, 101, 0.5, 0.5);
+
+    PP.physics.add(s, cassadoppia, PP.physics.type.STATIC);
+    PP.physics.add_collider(s, morte, cassadoppia);
+
+}
+
+
 export function crea_cassa(s, x_cassa, y_cassa) {
     cassa = [];
     for (let i = 0; i < x_cassa.length; i++) {
@@ -760,9 +826,10 @@ export function carica_livellocantiere(s) {
     img_terreno_cantiere = PP.assets.image.load(s, "assets/images/terreno_cantiere.png");
     img_murodx1 = PP.assets.image.load(s, "assets/images/muro_dx1.png");
     img_murosx1 = PP.assets.image.load(s, "assets/images/muro_sx1.png");
-    img_sfondocantiere = PP.assets.image.load(s, "assets/images/sfondo_cantiere.png")
+    img_sfondocantiere = PP.assets.image.load(s, "assets/images/sfondo_cantiere.png");
     img_palazzi = PP.assets.image.load(s, "assets/images/palazzi.png");
     img_cartello = PP.assets.image.load(s, "assets/images/cartellone_cantiere.png");
+
 }
 
 export function carica_livellofogne(s) {
@@ -776,6 +843,9 @@ export function carica_livellofogne(s) {
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_png_fogne = PP.assets.image.load(s, "assets/images/PNGFogne.png");
     img_tubo = PP.assets.image.load(s, "assets/images/tubo.png");
+    img_sfondofogne = PP.assets.image.load(s, "assets/images/sfondo_fogne.png");
+    img_partebassa = PP.assets.image.load(s, "assets/images/partebassa.png");
+    img_cassadoppia = PP.assets.image.load(s, "assets/images/cassadoppia.png");
 
 
     img_terreno = [];

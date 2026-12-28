@@ -3,15 +3,16 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellofogne, ferma_cassa, crea_pedana,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma,
-    crea_luce, aggiorna_luce, crea_acqua, crea_item, crea_goccia, muovi_goccia, png_fogne} from "../livello.js";
+    crea_luce, aggiorna_luce, crea_acqua, crea_item, crea_goccia, muovi_goccia, png_fogne,
+    crea_sfondofogne, crea_partebassa2, crea_partebassa1, crea_blocco, crea_bloccoy, crea_cassadoppia} from "../livello.js";
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 
 const X_CASSA = [2140, 4600];
 const Y_CASSA = [810, 55];
 
-const X_PIUMA = [2000, 4950, 2500, 1520];
-const Y_PIUMA = [100, -200, 450, 335];
+const X_PIUMA = [2000, 4950, 2500, 1520, 2800];
+const Y_PIUMA = [100, -200, 450, 335, -350];
 
 const X_ITEM = [4850];
 const Y_ITEM = [525];
@@ -27,11 +28,17 @@ const Y_GOCCIA = [260, 260, 260];
 const X_GOCCIA2 = [1523];
 const Y_GOCCIA2 = [260];
 
-const X_CASSAFISSA = [4960, 1840];
-const Y_CASSAFISSA = [-20, 55];
+const X_CASSAFISSA = [4960];
+const Y_CASSAFISSA = [-20];
 
 const X_PIANO = [4750, 1700, 2800];
 const Y_PIANO = [120, 200, 200];
+
+const X_BLOCCO = [2000, 2200, 2400, 2600, 2800, 3000, 3200, 3250, 3000, 3200, 3250, 2800, 2600];
+const Y_BLOCCO = [20, 20, 20, 20, 20, 20, 20, 20, -201, -201, -201, -201, -201];
+
+const X_BLOCCOY = [3355, 2630, 2630];
+const Y_BLOCCOY = [-100, -250, -450];
 
 const X_TERRENO = [1000, 2050, 2550, 3210, 3535, 4135, 4900];
 const Y_TERRENI = [900, 1100, 1150, 900, 1075, 1125, 875];
@@ -39,8 +46,8 @@ const L_TERRENO = [2000, 100, 900, 550, 100, 1110, 420];
 const SCALA_X_TERRENO = [4, 4, 4, 4, 4, 4, 4, 4];
 const SCALA_Y_TERRENO = [3, 3, 3, 3, 3, 3, 3, 3];
 
-const X_PIATTAFORMAMOBILE = [3800];
-const Y_PIATTAFORMAMOBILE = [350];
+const X_PIATTAFORMAMOBILE = [3800, 3850];
+const Y_PIATTAFORMAMOBILE = [350, -120];
 
 const X_PEDANA = [4875, 2890];
 const Y_PEDANA = [80, 835];
@@ -54,6 +61,9 @@ function preload(s) {
 }
 
  function create(s) {
+    crea_sfondofogne(s);
+    crea_partebassa1(s);
+    crea_partebassa2(s);
     crea_acqua(s, X_ACQUA, Y_ACQUA);
     /*
     crea_acqua2(s, X_ACQUA2, Y_ACQUA2);
@@ -68,6 +78,7 @@ function preload(s) {
     crea_collisione_terreno(s);
     crea_camera(s);
     crea_cassa(s, X_CASSA, Y_CASSA);
+    crea_cassadoppia(s);
     crea_piattaformamobile (s, X_PIATTAFORMAMOBILE, Y_PIATTAFORMAMOBILE);
     PP.game.set_physics_fps(s, FPS_FISICA);
     crea_piano(s, X_PIANO, Y_PIANO);
@@ -77,6 +88,9 @@ function preload(s) {
     crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
     crea_hud(s);
+    crea_blocco(s, X_BLOCCO, Y_BLOCCO);
+    crea_bloccoy(s, X_BLOCCOY, Y_BLOCCOY);
+    
 }
 
 function update(s) {
