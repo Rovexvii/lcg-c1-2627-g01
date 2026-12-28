@@ -154,6 +154,7 @@ export let img_cartello;
 export let img_sfondofogne;
 export let img_partebassa;
 export let img_cassadoppia;
+export let img_sfondobanca;
 
 
 export function crea_layer(s, img) {
@@ -197,7 +198,7 @@ export function crea_blocco(s, x_blocco, y_blocco) {
     blocco = [];
 
     for (let i = 0; i < x_blocco.length; i++) {
-        let bl = PP.shapes.rectangle_add(s, x_blocco[i], y_blocco[i], 200, 1, GIALLO, 0);
+        let bl = PP.shapes.rectangle_add(s, x_blocco[i], y_blocco[i], 200, 1, ROSSO, 0);
         blocco.push(bl);
     }
 
@@ -226,7 +227,7 @@ export function crea_item(s, x_item, y_item) {
     item = [];
 
     for (let i = 0; i < x_item.length; i++) {
-        let e = PP.shapes.rectangle_add(s, x_item[i], y_item[i], L_ITEM, L_ITEM, GIALLO, 1);
+        let e = PP.shapes.rectangle_add(s, x_item[i], y_item[i], L_ITEM, L_ITEM, ROSSO, 1);
         item.push(e);
     }
 
@@ -245,6 +246,13 @@ export function crea_sfondocantiere(s) {
 
     sfondo_cantiere.geometry.scale_x = 3.7;
     sfondo_cantiere.geometry.scale_y = 3.7;
+}
+
+export function crea_sfondobanca(s) {
+    let sfondo_banca = PP.assets.image.add(s, img_sfondobanca, 2500, 500, 0.5, 0.5);
+
+    sfondo_banca.geometry.scale_x = 2.1;
+    sfondo_banca.geometry.scale_y = 2.1;
 }
 
 export function crea_sfondofogne(s){
@@ -858,6 +866,11 @@ export function carica_livellofogne(s) {
     img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno6.png"));
     img_terreno.push(PP.assets.image.load(s, "assets/images/fogne_terreno7.png"));
 
+}
+
+export function carica_livellobanca(s) {
+    img_sfondobanca = PP.assets.image.load(s, "assets/images/Banca.png");
+    img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
 }
 
 export function crea_camera(s) {

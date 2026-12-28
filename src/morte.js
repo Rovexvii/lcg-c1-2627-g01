@@ -3,8 +3,10 @@ import { Y_TERRENO } from "./livello.js";
 const NERO = "0x000000";
 
 const X_MORTE = 200;
+const X_MORTEBANCA = 2800;
 const L_MORTE = 80;
 const A_MORTE = 137;
+
 
 const VEL_SALTO = 900;
 const VEL_CORSA = 600;
@@ -26,6 +28,20 @@ export function carica_morte(s) {
 
 export function crea_morte(s, ss_morte, terreno, Y_TERRENO) {
     morte = PP.assets.sprite.add(s, ss_morte, X_MORTE, Y_TERRENO - A_MORTE / 2, 0.5, 0.5);
+    PP.physics.add(s, morte, PP.physics.type.DYNAMIC);
+
+    PP.physics.set_collision_rectangle(morte,50,137,15,0);
+
+    PP.physics.set_collide_world_bounds(morte, true);
+
+    PP.assets.sprite.animation_add (morte, "fermo", 0, 0, 1, 0);
+    PP.assets.sprite.animation_add (morte, "camminata", 1, 9, 9, -1);
+    PP.assets.sprite.animation_add (morte, "salto", 12 , 14 , 7, 0);
+
+}
+
+export function crea_mortebanca(s, ss_morte, terreno, Y_TERRENO) {
+    morte = PP.assets.sprite.add(s, ss_morte, X_MORTEBANCA, (Y_TERRENO - A_MORTE / 2) - 200, 0.5, 0.5);
     PP.physics.add(s, morte, PP.physics.type.DYNAMIC);
 
     PP.physics.set_collision_rectangle(morte,50,137,15,0);
