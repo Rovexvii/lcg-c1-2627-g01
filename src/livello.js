@@ -18,7 +18,8 @@ const A_MORTE = 137;
 
 const L_PIUMA = 30;
 
-const L_ITEM = 40;
+const L_ITEM = 50;
+const A_ITEM = 40;
 
 const L_PEDANA = 90;
 const A_PEDANA = 30;
@@ -159,6 +160,7 @@ export let img_partebassa;
 export let img_cassadoppia;
 export let img_sfondobanca;
 export let img_vetro;
+export let img_iconaitem;
 
 
 export function crea_layer(s, img) {
@@ -231,7 +233,7 @@ export function crea_item(s, x_item, y_item) {
     item = [];
 
     for (let i = 0; i < x_item.length; i++) {
-        let e = PP.shapes.rectangle_add(s, x_item[i], y_item[i], L_ITEM, L_ITEM, ROSSO, 1);
+        let e = PP.assets.image.add(s, img_iconaitem, x_item[i], y_item[i], 0.5, 0.5);
         item.push(e);
     }
 
@@ -859,6 +861,7 @@ export function carica_livellocantiere(s) {
     img_sfondocantiere = PP.assets.image.load(s, "assets/images/sfondo_cantiere.png");
     img_palazzi = PP.assets.image.load(s, "assets/images/palazzi.png");
     img_cartello = PP.assets.image.load(s, "assets/images/cartellone_cantiere.png");
+    img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
 
 }
 
@@ -876,6 +879,7 @@ export function carica_livellofogne(s) {
     img_sfondofogne = PP.assets.image.load(s, "assets/images/sfondo_fogne.png");
     img_partebassa = PP.assets.image.load(s, "assets/images/partebassa.png");
     img_cassadoppia = PP.assets.image.load(s, "assets/images/cassadoppia.png");
+    img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
 
 
     img_terreno = [];
@@ -895,6 +899,7 @@ export function carica_livellobanca(s) {
     img_piuma = PP.assets.image.load(s, "assets/images/Piuma.png");
     img_png_banca = PP.assets.image.load(s, "assets/images/PNGbanca.png");
     img_vetro = PP.assets.image.load(s, "assets/images/vetro.png");
+    img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
 
 }
 

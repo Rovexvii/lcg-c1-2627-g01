@@ -29,16 +29,20 @@ let contatore_piume = 0;
 let sfondo_iconamappa;
 let sfondo_iconainventario;
 let sfondo_iconabriccone;
+let sfondo_iconapiuma;
 
 let livello_attesa = null;
 
 let img_iconamappa;
 let img_iconainventario;
 let img_iconabriccone;
+let img_iconapiuma;
 
 export function carica_hud(s) {
   img_iconamappa = PP.assets.image.load(s, "assets/images/icona_mappa.png");
   img_iconainventario = PP.assets.image.load(s, "assets/images/icona_inventario.png");
+  img_iconapiuma = PP.assets.image.load(s, "assets/images/icona_penne.png");
+  img_iconabriccone = PP.assets.image.load(s, "assets/images/icona_briccone.png");
 }
 
 export function crea_hud(s) {
@@ -48,12 +52,24 @@ export function crea_hud(s) {
   crea_sfondo_testopiume(s);
   PP.layers.add_to_layer(layer_hud, sfondo_testopiume);
 
+  crea_iconapiume(s);
   testo_piumeraccolte(s);
   PP.layers.add_to_layer(layer_hud, testo_piume);
 
   crea_iconamappa(s);
   crea_iconainventario(s);
   crea_iconabriccone(s);
+}
+
+function crea_iconapiume(s) {
+  sfondo_iconapiuma = PP.assets.image.add(s, img_iconapiuma, LARGHEZZA - 175, 50, 0.5, 0.5);
+  sfondo_iconapiuma.geometry.scale_x = 0.5;
+  sfondo_iconapiuma.geometry.scale_y = 0.5;
+
+  sfondo_iconapiuma.tile_geometry.scroll_factor_x = 0;
+  sfondo_iconapiuma.tile_geometry.scroll_factor_y = 0;
+
+  PP.layers.add_to_layer(layer_hud, sfondo_iconapiuma);
 }
 
 export function testo_piumeraccolte(s) {
@@ -65,7 +81,7 @@ contatore_piume = piume_raccolte.length;
 }
 
 function crea_sfondo_testopiume(s) {
-  sfondo_testopiume = PP.shapes.rectangle_add(s, LARGHEZZA - 100, 50, 100, 60, NERO, 0.5);
+  sfondo_testopiume = PP.shapes.rectangle_add(s, LARGHEZZA - 140, 50, 160, 60, NERO, 0.5);
   sfondo_testopiume.tile_geometry.scroll_factor_x = 0;
   sfondo_testopiume.tile_geometry.scroll_factor_y = 0;
 }
@@ -109,7 +125,7 @@ function crea_iconainventario(s) {
 }
 
 function crea_iconabriccone(s) {
-  sfondo_iconabriccone = PP.shapes.rectangle_add(s, X_BRICCONE, Y_BRICCONE, L_ICONA, L_ICONA, BLU, 1);
+  sfondo_iconabriccone = PP.assets.image.add(s, img_iconabriccone, X_BRICCONE, Y_BRICCONE, 0.5, 0.5);
 
   sfondo_iconabriccone.tile_geometry.scroll_factor_x = 0;
   sfondo_iconabriccone.tile_geometry.scroll_factor_y = 0;

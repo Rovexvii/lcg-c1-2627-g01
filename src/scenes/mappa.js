@@ -17,10 +17,14 @@ let bottone_banca;
 
 let img_mappa;
 let img_iconabanca;
+let img_iconafogne;
+let img_iconacantiere;
 
 function preload(s) {
   img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta.png");
   img_iconabanca = PP.assets.image.load(s, "assets/images/icona_banca.png");
+  img_iconafogne = PP.assets.image.load(s, "assets/images/icona_fogne.png");
+  img_iconacantiere = PP.assets.image.load(s, "assets/images/icona_cantiere.png");
 }
 
 function create(s) {
@@ -35,7 +39,7 @@ function create(s) {
 
 
 function crea_bottonecantiere(s) {
-  bottone_cantiere = PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 1.5, L_BOTTONE, L_BOTTONE, NERO, 1);
+  bottone_cantiere = PP.assets.image.add(s, img_iconacantiere, LARGHEZZA / 2, ALTEZZA / 1.5, 0.5, 0.5);
 
   PP.interactive.mouse.add(bottone_cantiere, "pointerdown", cantiere);
   PP.interactive.mouse.add(bottone_cantiere, "pointerover", evidenzia_cantiere);
@@ -45,7 +49,7 @@ function crea_bottonecantiere(s) {
 }
 
 function crea_bottonebanca(s) {
-  bottone_banca = PP.assets.image.add(s, img_iconabanca, LARGHEZZA / 1.5, ALTEZZA / 2.8, 0.5, 0.5 );
+  bottone_banca = PP.assets.image.add(s, img_iconabanca, LARGHEZZA / 1.5, ALTEZZA / 2.8, 0.5, 0.5);
 
   PP.interactive.mouse.add(bottone_banca, "pointerdown", banca);
   PP.interactive.mouse.add(bottone_banca, "pointerover", evidenzia_banca);
@@ -55,7 +59,7 @@ function crea_bottonebanca(s) {
 }
 
 function crea_bottonefogne(s) {
-  bottone_fogne = PP.shapes.rectangle_add(s, LARGHEZZA / 2.6, ALTEZZA / 2.5, L_BOTTONE, L_BOTTONE, NERO, 1);
+  bottone_fogne = PP.assets.image.add(s, img_iconafogne, LARGHEZZA / 2.6, ALTEZZA / 2.5, 0.5, 0.5);
 
   PP.interactive.mouse.add(bottone_fogne, "pointerdown", fogne);
   PP.interactive.mouse.add(bottone_fogne, "pointerover", evidenzia_fogne);
