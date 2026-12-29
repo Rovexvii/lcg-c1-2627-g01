@@ -13,7 +13,7 @@ const X_CASSA = [2140, 4600];
 const Y_CASSA = [810, 55];
 
 const X_PIUMA = [2000, 4950, 2500, 1520, 2800];
-const Y_PIUMA = [100, -200, 450, 335, -350];
+const Y_PIUMA = [100, -200, 450, 335, -300];
 
 const X_ITEM = [4850];
 const Y_ITEM = [525];
@@ -30,10 +30,10 @@ const X_GOCCIA2 = [1523];
 const Y_GOCCIA2 = [260];
 
 const X_CASSAFISSA = [4960];
-const Y_CASSAFISSA = [-20];
+const Y_CASSAFISSA = [30];
 
 const X_PIANO = [4750, 1700, 2800];
-const Y_PIANO = [120, 200, 200];
+const Y_PIANO = [170, 200, 200];
 
 const X_BLOCCO = [2000, 2200, 2400, 2600, 2800, 3000, 3200, 3250, 3000, 3200, 3250, 2800, 2600];
 const Y_BLOCCO = [20, 20, 20, 20, 20, 20, 20, 20, -201, -201, -201, -201, -201];
@@ -48,10 +48,10 @@ const SCALA_X_TERRENO = [4, 4, 4, 4, 4, 4, 4, 4];
 const SCALA_Y_TERRENO = [3, 3, 3, 3, 3, 3, 3, 3];
 
 const X_PIATTAFORMAMOBILE = [3800, 3850];
-const Y_PIATTAFORMAMOBILE = [340, -120];
+const Y_PIATTAFORMAMOBILE = [360, -100];
 
 const X_PEDANA = [4875, 2890];
-const Y_PEDANA = [80, 835];
+const Y_PEDANA = [130, 835];
 
 const FPS_FISICA = 300;
 
