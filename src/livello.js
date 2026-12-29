@@ -78,6 +78,14 @@ const TOLLERANZA_CONTATTO = 15;
 const Y_FINE_CADUTA = 1100;
 const VEL_CADUTA = 1000;
 
+const L_LEVA = 40;
+const A_LEVA = 60;
+
+const L_PORTA = 50;
+const A_PORTA = 250;
+
+const DISTANZA_LEVA = 100;
+
 
 export let terreno;
 export let cassa;
@@ -125,6 +133,17 @@ export let item;
 let stato_piattaforma;
 let tempo_piattaforma;
 let posizione_inizialey;
+
+export let leva1;
+export let leva2;
+
+let porta;
+let blocco_porta;
+
+let leva1_attivata = false;
+let leva2_attivata = false;
+
+let porta_aperta = false;
 
 export let img_cassa;
 export let img_piattaforma;
@@ -669,6 +688,48 @@ export function crea_fogne (s) {
 export function aggiorna_luce() {
     luce.geometry.x = morte.geometry.x;
     luce.geometry.y = morte.geometry.y;
+}
+
+export function crea_leveporta(s, x_leva1, y_leva1, x_leva2, y_leva2, x_porta, y_porta) {
+    leva1_attivata = false;
+    leva2_attivata = false;
+    porta_aperta = false;
+
+    leva1 = PP.shapes.rectangle_add(s, x_leva1, y_leva1, L_LEVA, A_LEVA, GIALLO, 1);
+    leva2 = PP.shapes.rectangle_add(s, x_leva2, y_leva2, L_LEVA, A_LEVA, GIALLO, 1);
+
+    porta = PP.shapes.rectangle_add(s, x_porta, y_porta, L_PORTA, A_PORTA, BLU, 1);
+
+    blocco_porta = PP.shapes.rectangle_add(s, x_porta, y_porta, L_PORTA, A_PORTA, BLU, 0);
+
+    PP.physics.add(s, blocco_porta, PP.physics.type.STATIC);
+    PP.physics.add_collider(s, morte, blocco_porta);
+}
+
+export function controlla_leveporta(s) {
+    let vicino_leva1 =
+        Math.abs(morte.geometry.x - leva1.geometry.x) < DISTANZA_LEVA &&
+        Math.abs(morte.geometry.y - leva1.geometry.y) < DISTANZA_LEVA;
+    let vicino_leva2 =
+        Math.abs(morte.geometry.x - leva2.geometry.x) < DISTANZA_LEVA &&
+        Math.abs(morte.geometry.y - leva2.geometry.y) < DISTANZA_LEVA;
+
+    if (PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
+        if (vicino_leva1 && leva1_attivata === false) {
+            leva1_attivata = true;
+            leva1.visibility.alpha = 0.5;
+        } else if (vicino_leva2 && leva2_attivata === false) {
+            leva2_attivata = true;
+            leva2.visibility.alpha = 0.5;
+        }
+    }
+    if (leva1_attivata === true && leva2_attivata === true && porta_aperta === false) {
+        porta_aperta = true;
+
+        porta.visibility.alpha = 0;
+        PP.assets.destroy(blocco_porta);
+    }
+
 }
 
 export function crea_goccia(s, x_goccia, y_goccia) {
