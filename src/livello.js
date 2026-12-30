@@ -180,6 +180,7 @@ export let img_cassadoppia;
 export let img_sfondobanca;
 export let img_vetro;
 export let img_iconaitem;
+export let img_pedana;
 
 
 export function crea_layer(s, img) {
@@ -598,9 +599,13 @@ export function crea_piano(s, x_piano, y_piano) {
 export function crea_pedana(s, x_pedana, y_pedana){
     pedana = []
     for (let i = 0; i < x_pedana.length; i++) {
-        let e = PP.shapes.rectangle_add (s, x_pedana[i], y_pedana[i], L_PEDANA, A_PEDANA, GIALLO, 1);
+        let e = PP.assets.image.add (s, img_pedana, x_pedana[i], y_pedana[i], 0.5, 0.5);
         pedana.push(e)
+
+    e.geometry.scale_x = 1.2;
+    e.geometry.scale_y = 2;
     }
+
     for (let i = 0; i < pedana.length; i++) {
         PP.physics.add (s, pedana[i], PP.physics.type.STATIC);
         PP.physics.add_collider(s, morte, pedana[i]);
@@ -941,6 +946,8 @@ export function carica_livellofogne(s) {
     img_partebassa = PP.assets.image.load(s, "assets/images/partebassa.png");
     img_cassadoppia = PP.assets.image.load(s, "assets/images/cassadoppia.png");
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
+    img_pedana = PP.assets.image.load(s, "assets/images/pedana.png");
+
 
 
     img_terreno = [];
