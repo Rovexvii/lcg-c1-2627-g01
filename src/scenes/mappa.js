@@ -1,4 +1,4 @@
-import { nuovo_livello } from "../partita.js";
+import { richiedi_livello } from "../partita.js";
 
 const NERO = "0x000000";
 const BIANCO = "0xFFFFFF";
@@ -14,17 +14,20 @@ const TASTO_PAUSA = PP.key_codes.M;
 let bottone_cantiere;
 let bottone_fogne;
 let bottone_banca;
+let bottone_briccone;
 
 let img_mappa;
 let img_iconabanca;
 let img_iconafogne;
 let img_iconacantiere;
+let img_iconabriccone;
 
 function preload(s) {
   img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta.png");
   img_iconabanca = PP.assets.image.load(s, "assets/images/icona_banca.png");
   img_iconafogne = PP.assets.image.load(s, "assets/images/icona_fogne.png");
   img_iconacantiere = PP.assets.image.load(s, "assets/images/icona_cantiere.png");
+  img_iconabriccone = PP.assets.image.load(s, "assets/images/icona_briccone.png");
 }
 
 function create(s) {
@@ -35,6 +38,7 @@ function create(s) {
   crea_bottonecantiere(s);
   crea_bottonefogne(s);
   crea_bottonebanca(s);
+  crea_bottonebriccone(s);
 }
 
 
@@ -68,8 +72,31 @@ function crea_bottonefogne(s) {
   normale_fogne(s);
 }
 
+function crea_bottonebriccone(s) {
+  bottone_briccone = PP.assets.image.add(s, img_iconabriccone, 150, 450, 0.5, 0.5);
+
+  PP.interactive.mouse.add(bottone_briccone, "pointerdown", briccone);
+  PP.interactive.mouse.add(bottone_briccone, "pointerover", evidenzia_briccone);
+  PP.interactive.mouse.add(bottone_briccone, "pointerout", normale_briccone);
+
+  normale_briccone(s);
+}
+
+function briccone(s) {
+  richiedi_livello("briccone");
+  PP.scenes.stop_overlay();
+}
+
+function evidenzia_briccone(s) {
+  bottone_briccone.visibility.alpha = 1;
+}
+
+function normale_briccone(s) {
+  bottone_briccone.visibility.alpha = 0.8;
+}
+
 function banca(s) {
-  nuovo_livello("banca");
+  richiedi_livello("banca");
   PP.scenes.stop_overlay();
 }
 
@@ -82,8 +109,7 @@ function normale_banca(s) {
 }
 
 function fogne(s) {
-  nuovo_livello("fogne");
-  PP.scenes.stop_overlay();
+  richiedi_livello("fogne");
 }
 
 function evidenzia_fogne(s) {
@@ -95,8 +121,7 @@ function normale_fogne(s) {
 }
 
 function cantiere(s) {
-  nuovo_livello("cantiere");
-  PP.scenes.stop_overlay();
+  richiedi_livello("cantiere");
 }
 
 function evidenzia_cantiere(s) {

@@ -28,21 +28,18 @@ let contatore_piume = 0;
 
 let sfondo_iconamappa;
 let sfondo_iconainventario;
-let sfondo_iconabriccone;
 let sfondo_iconapiuma;
 
 let livello_attesa = null;
 
 let img_iconamappa;
 let img_iconainventario;
-let img_iconabriccone;
 let img_iconapiuma;
 
 export function carica_hud(s) {
   img_iconamappa = PP.assets.image.load(s, "assets/images/icona_mappa.png");
   img_iconainventario = PP.assets.image.load(s, "assets/images/icona_inventario.png");
   img_iconapiuma = PP.assets.image.load(s, "assets/images/icona_penne.png");
-  img_iconabriccone = PP.assets.image.load(s, "assets/images/icona_briccone.png");
 }
 
 export function crea_hud(s) {
@@ -58,7 +55,6 @@ export function crea_hud(s) {
 
   crea_iconamappa(s);
   crea_iconainventario(s);
-  crea_iconabriccone(s);
 }
 
 function crea_iconapiume(s) {
@@ -124,19 +120,6 @@ function crea_iconainventario(s) {
   normale_inventario(s);
 }
 
-function crea_iconabriccone(s) {
-  sfondo_iconabriccone = PP.assets.image.add(s, img_iconabriccone, X_BRICCONE, Y_BRICCONE, 0.5, 0.5);
-
-  sfondo_iconabriccone.tile_geometry.scroll_factor_x = 0;
-  sfondo_iconabriccone.tile_geometry.scroll_factor_y = 0;
-
-  PP.layers.add_to_layer(layer_hud, sfondo_iconabriccone);
-
-  PP.interactive.mouse.add(sfondo_iconabriccone, "pointerdown", apri_briccone);
-  PP.interactive.mouse.add(sfondo_iconabriccone, "pointerout", normale_briccone);
-
-  normale_briccone(s);
-}
 
 function apri_mappa(s) {
   PP.scenes.start_overlay("mappa");
@@ -146,20 +129,12 @@ function apri_inventario(s) {
   PP.scenes.start_overlay("inventario");
 }
 
-function apri_briccone(s) {
-    nuovo_livello("briccone");
-}
-
 function normale_inventario(s) {
   sfondo_iconainventario.visibility.alpha = 1;
 }
 
 function normale_mappa(s) {
   sfondo_iconamappa.visibility.alpha = 1;
-}
-
-function normale_briccone(s) {
-    sfondo_iconabriccone.visibility.alpha = 1;
 }
 
 export function aggiorna_partita(s) {
