@@ -1,5 +1,5 @@
 import { morte, respawn } from "./morte.js";
-import { nuovo_livello, aggiorna_partita, piume_raccolte } from "./partita.js";
+import { nuovo_livello, aggiorna_partita, piume_raccolte, item_raccolti } from "./partita.js";
 
 export const Y_TERRENO = 592;
 const TERRA = "0xB96E54";
@@ -145,6 +145,8 @@ let leva2_attivata = false;
 
 let porta_aperta = false;
 
+let cartello;
+
 export let img_cassa;
 export let img_piattaforma;
 export let img_cassafissa;
@@ -162,6 +164,7 @@ export let img_acqua;
 export let ss_morte;
 export let ss_acqua;
 export let ss_acqua2;
+export let ss_leva;
 export let img_png_cantiere;
 export let img_png_fogne;
 export let img_png_banca;
@@ -181,6 +184,7 @@ export let img_sfondobanca;
 export let img_vetro;
 export let img_iconaitem;
 export let img_pedana;
+export let img_portabanca
 
 
 export function crea_layer(s, img) {
@@ -253,18 +257,23 @@ export function crea_item(s, x_item, y_item) {
     item = [];
 
     for (let i = 0; i < x_item.length; i++) {
-        let e = PP.assets.image.add(s, img_iconaitem, x_item[i], y_item[i], 0.5, 0.5);
-        item.push(e);
+        let id = crea_identificatore(x_item[i], y_item[i]);
+        if (item_raccolti.indexOf(id) === -1) {
+            let e = PP.assets.image.add(s, img_iconaitem, x_item[i], y_item[i], 0.5, 0.5);
+            item.push(e);
+            PP.physics.add(s, e, PP.physics.type.STATIC);
+            PP.physics.add_overlap_f(s, morte, e, raccogli_item);
+        }
     }
-
-    PP.physics.add(s, item[0], PP.physics.type.STATIC);
-    PP.physics.add_overlap_f(s, morte, item[0], raccogli_item);
 }
 
 function raccogli_item(s, morte, item) {
-    item.visibility.alpha = 0;
-    /*PP.assets.destroy(item);*/
-    nuovo_livello("indizio");
+    let id = crea_identificatore(item.geometry.x, item.geometry.y);
+    if (item_raccolti.indexOf(id) === -1) {
+        item_raccolti.push(id);
+        item.visibility.alpha = 0;
+        nuovo_livello("indizio");
+    }
 }
 
 export function crea_sfondocantiere(s) {
@@ -321,9 +330,10 @@ export function crea_palazzi(s) {
 
 
 export function crea_cartello(s) {
-    let cartello = PP.assets.image.add(s, img_cartello, 1700, 450, 0.5, 0.5);
-        cartello.geometry.scale_x = 2.5;
-        cartello.geometry.scale_y = 2.5;
+    cartello = PP.assets.image.add(s, img_cartello, 1700, 450, 0.5, 0.5);
+    
+    cartello.geometry.scale_x = 2.5;
+    cartello.geometry.scale_y = 2.5;
 }
 
 
@@ -700,10 +710,13 @@ export function crea_leveporta(s, x_leva1, y_leva1, x_leva2, y_leva2, x_porta, y
     leva2_attivata = false;
     porta_aperta = false;
 
-    leva1 = PP.shapes.rectangle_add(s, x_leva1, y_leva1, L_LEVA, A_LEVA, GIALLO, 1);
-    leva2 = PP.shapes.rectangle_add(s, x_leva2, y_leva2, L_LEVA, A_LEVA, GIALLO, 1);
+    leva1 = PP.assets.sprite.add(s, ss_leva, x_leva1, y_leva1, 0.5, 0.5);
+    leva2 = PP.assets.sprite.add(s, ss_leva, x_leva2, y_leva2, 0.5, 0.5);
 
-    porta = PP.shapes.rectangle_add(s, x_porta, y_porta, L_PORTA, A_PORTA, BLU, 1);
+    PP.assets.sprite.animation_add(leva1, "attiva", 0, 2, 6, 0);
+    PP.assets.sprite.animation_add(leva2, "attiva", 0, 2, 6, 0);
+
+    porta = PP.assets.image.add(s, img_portabanca, x_porta, y_porta, 0.5, 0.5);
 
     blocco_porta = PP.shapes.rectangle_add(s, x_porta, y_porta, L_PORTA, A_PORTA, BLU, 0);
 
@@ -715,6 +728,7 @@ export function controlla_leveporta(s) {
     let vicino_leva1 =
         Math.abs(morte.geometry.x - leva1.geometry.x) < DISTANZA_LEVA &&
         Math.abs(morte.geometry.y - leva1.geometry.y) < DISTANZA_LEVA;
+
     let vicino_leva2 =
         Math.abs(morte.geometry.x - leva2.geometry.x) < DISTANZA_LEVA &&
         Math.abs(morte.geometry.y - leva2.geometry.y) < DISTANZA_LEVA;
@@ -722,19 +736,20 @@ export function controlla_leveporta(s) {
     if (PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
         if (vicino_leva1 && leva1_attivata === false) {
             leva1_attivata = true;
-            leva1.visibility.alpha = 0.5;
+            PP.assets.sprite.animation_play(leva1, "attiva");
+
         } else if (vicino_leva2 && leva2_attivata === false) {
             leva2_attivata = true;
-            leva2.visibility.alpha = 0.5;
+            PP.assets.sprite.animation_play(leva2, "attiva");
         }
     }
+
     if (leva1_attivata === true && leva2_attivata === true && porta_aperta === false) {
         porta_aperta = true;
 
         porta.visibility.alpha = 0;
         PP.assets.destroy(blocco_porta);
     }
-
 }
 
 export function crea_goccia(s, x_goccia, y_goccia) {
@@ -969,7 +984,8 @@ export function carica_livellobanca(s) {
     img_vetro = PP.assets.image.load(s, "assets/images/vetro.png");
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
     img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile21.png");
-
+    ss_leva = PP.assets.sprite.load_spritesheet(s, "assets/images/leva_spritesheet.png", 45, 60);
+    img_portabanca = PP.assets.image.load(s, "assets/images/porta_banca.png");
 }
 
 export function crea_camera(s) {
@@ -985,6 +1001,17 @@ export function crea_attrito (s, attrito) {
 }
 
 const TASTO_INTERAZIONE = PP.key_codes.E;
+
+export function controlla_cartello(s) {
+
+    let vicino =
+        Math.abs(morte.geometry.x - cartello.geometry.x) < 150 &&
+        Math.abs(morte.geometry.y - cartello.geometry.y) < 160;
+
+    if (vicino && PP.interactive.kb.is_key_just_down(s, TASTO_INTERAZIONE)) {
+        PP.scenes.start_overlay("cartello_aperto");
+    }
+}
 
 export function controlla_png_cantiere(s) {
 

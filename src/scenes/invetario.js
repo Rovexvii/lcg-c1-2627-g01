@@ -19,8 +19,11 @@ const TASTO_INVENTARIO = PP.key_codes.I;
 let bottone_chiudi;
 let testo_chiudi;
 
+let img_bottonechiudi;
+
 
 function preload(s) {
+    img_bottonechiudi = PP.assets.image.load(s, "assets/images/bottone_x.png");
 }
 
 
@@ -35,7 +38,7 @@ function create(s) {
 }
 
 function crea_bottonechiudi(s) {
-    bottone_chiudi = PP.shapes.rectangle_add(s, LARGHEZZA - 60, ALTEZZA - 60, L_BOTTONE, L_BOTTONE, BLU, 1);
+    bottone_chiudi = PP.assets.image.add(s, img_bottonechiudi, LARGHEZZA - 60, ALTEZZA - 60, 0.5, 0.5);
 
     PP.interactive.mouse.add(bottone_chiudi, "pointerdown", chiudi_inventario);
     PP.interactive.mouse.add(bottone_chiudi, "pointerout", normale);

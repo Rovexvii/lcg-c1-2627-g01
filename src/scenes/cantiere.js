@@ -3,7 +3,7 @@ import { Y_TERRENO, terreno, cassa, crea_terreno, crea_collisione_terreno, crea_
     crea_piattaforma, crea_muletto, crea_mulettoalto, crea_piano, crea_cassa, crea_cassafissa, crea_piattaformamobile, muovi_piattaforma,
     crea_piattaformamobilex, muovi_piattaformax, carica_livellocantiere, crea_item, A_CANTIERE, L_CANTIERE,
     crea_piattaformacadente, caduta, muovi_piattaformacadente, mulettoalto, crea_piuma, crea_gru, png_cantiere, 
-    crea_terreno_cantiere, A_TERRENO, crea_sfondocantiere, crea_cartello, crea_palazzi, controlla_png_cantiere} from "../livello.js";
+    crea_terreno_cantiere, A_TERRENO, crea_sfondocantiere, crea_cartello, crea_palazzi, controlla_png_cantiere, controlla_cartello} from "../livello.js";
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 const X_PIATTAFORMA = [1700, 1200, L_CANTIERE * 0.6, (L_CANTIERE * 0.6) + 170];
@@ -57,13 +57,7 @@ function preload(s) {
  function create(s) {
     crea_palazzi(s);
     crea_sfondocantiere(s);
-    crea_terreno_cantiere(
-    s,
-    X_TERRENO[0] - L_TERRENO[0] / 2,
-    Y_TERRENI[0] - A_TERRENO / 2,
-    L_TERRENO[0],
-    A_TERRENO
-);
+    crea_terreno_cantiere(s, X_TERRENO[0] - L_TERRENO[0] / 2, Y_TERRENI[0] - A_TERRENO / 2, L_TERRENO[0], A_TERRENO);
     png_cantiere(s, 700, Y_TERRENO - 69);
     crea_morte(s, ss_morte, terreno, Y_TERRENO);
     crea_cartello(s);
@@ -77,8 +71,7 @@ function preload(s) {
     crea_piattaformamobile (s, X_PIATTAFORMAMOBILE, Y_PIATTAFORMAMOBILE);
     s.children.moveAbove(morte.ph_obj, mulettoalto.ph_obj);
     crea_piano(s, X_PIANO, Y_PIANO);
-    /*
-    crea_cassa(s, X_CASSA, Y_CASSA);
+    /* crea_cassa(s, X_CASSA, Y_CASSA);
     crea_cassafissa(s, X_CASSAFISSA, Y_CASSAFISSA); */
     PP.game.set_physics_fps(s, FPS_FISICA);
     crea_gru(s, X_GRU, Y_GRU);
@@ -86,15 +79,13 @@ function preload(s) {
     crea_piattaformacadente(s, X_PIATTAFORMACADENTE, Y_PIATTAFORMACADENTE);
     crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
-    crea_hud(s);
-
-
-    
+    crea_hud(s);    
 }
 
 function update(s) {
     muovi_morte(s);
     controlla_png_cantiere(s);
+    controlla_cartello(s);
     muovi_piattaforma(s);
     muovi_piattaformax(s);
     anima_morte();

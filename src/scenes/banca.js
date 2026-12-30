@@ -74,7 +74,7 @@ function create(s) {
     crea_hud(s);
     crea_blocco(s, X_BLOCCO, Y_BLOCCO);
     crea_bloccoy(s, X_BLOCCOY, Y_BLOCCOY);
-    crea_leveporta(s, 1000, 810, 1000, 270, 3050, 544);
+    crea_leveporta(s, 1000, 805, 1000, 265, 3050, 544);
 }
 
 function update(s) {

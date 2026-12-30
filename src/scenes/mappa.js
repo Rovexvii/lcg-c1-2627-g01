@@ -1,4 +1,4 @@
-import { richiedi_livello } from "../partita.js";
+import { nuovo_livello } from "../partita.js";
 
 const NERO = "0x000000";
 const BIANCO = "0xFFFFFF";
@@ -23,7 +23,7 @@ let img_iconacantiere;
 let img_iconabriccone;
 
 function preload(s) {
-  img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta.png");
+  img_mappa = PP.assets.image.load(s, "assets/images/mappa_aperta2.png");
   img_iconabanca = PP.assets.image.load(s, "assets/images/icona_banca.png");
   img_iconafogne = PP.assets.image.load(s, "assets/images/icona_fogne.png");
   img_iconacantiere = PP.assets.image.load(s, "assets/images/icona_cantiere.png");
@@ -83,7 +83,7 @@ function crea_bottonebriccone(s) {
 }
 
 function briccone(s) {
-  richiedi_livello("briccone");
+  nuovo_livello("briccone");
   PP.scenes.stop_overlay();
 }
 
@@ -96,7 +96,7 @@ function normale_briccone(s) {
 }
 
 function banca(s) {
-  richiedi_livello("banca");
+  nuovo_livello("banca");
   PP.scenes.stop_overlay();
 }
 
@@ -109,7 +109,8 @@ function normale_banca(s) {
 }
 
 function fogne(s) {
-  richiedi_livello("fogne");
+  nuovo_livello("fogne");
+  PP.scenes.stop_overlay();
 }
 
 function evidenzia_fogne(s) {
@@ -121,7 +122,8 @@ function normale_fogne(s) {
 }
 
 function cantiere(s) {
-  richiedi_livello("cantiere");
+  nuovo_livello("cantiere");
+  PP.scenes.stop_overlay();
 }
 
 function evidenzia_cantiere(s) {
