@@ -1,3 +1,5 @@
+import { item_raccolti } from "../partita.js";
+
 const NERO = "0x000000";
 const GRIGIO = "0x777777";
 const BIANCO = "0xFFFFFF";
@@ -21,9 +23,17 @@ let testo_chiudi;
 
 let img_bottonechiudi;
 
+let img_indizi = [];
+const Y_INDIZI = [ALTEZZA / 3, ALTEZZA / 2, ALTEZZA * 2 / 3];
+const ID_INDIZI = ["1070_-1350", "4850_525", "3410_560"];
+
 
 function preload(s) {
     img_bottonechiudi = PP.assets.image.load(s, "assets/images/bottone_x.png");
+    img_indizi = [];
+    for (let i = 0; i < 3; i++) {
+        img_indizi.push(PP.assets.image.load(s, "assets/images/indizio_" + (i + 1) + ".png"));
+    }
 }
 
 
@@ -33,6 +43,11 @@ function create(s) {
     PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 3, L_TESTO, A_TESTO, GRIGIO, 1);
     PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 2, L_TESTO, A_TESTO, GRIGIO, 1);
     PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA * 2 / 3, L_TESTO, A_TESTO, GRIGIO, 1);
+    for (let i = 0; i < ID_INDIZI.length; i++) {
+        if (item_raccolti.indexOf(ID_INDIZI[i]) !== -1) {
+            PP.assets.image.add(s, img_indizi[i], LARGHEZZA / 2, Y_INDIZI[i], 0.5, 0.5);
+        }
+    }
 
     crea_bottonechiudi(s);
 }
