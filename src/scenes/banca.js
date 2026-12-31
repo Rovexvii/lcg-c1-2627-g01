@@ -1,7 +1,7 @@
 import { morte, crea_mortebanca, muovi_morte, animazione, anima_morte, frena, carica_morte, ss_morte } from "../morte.js";
 import { Y_TERRENO, terreno, crea_camera, carica_livellobanca, crea_blocco, crea_bloccoy, crea_sfondobanca,
     crea_piuma, crea_item, png_banca, crea_vetro,
-    controlla_png_banca, crea_piattaformamobile, muovi_piattaforma, crea_leveporta, controlla_leveporta} from "../livello.js";
+    controlla_png_banca, crea_piattaformamobile, muovi_piattaforma, crea_leveporta, controlla_leveporta, img_mobile1, img_mobile2, img_mobile3} from "../livello.js";
 import { nuovo_livello, aggiorna_partita, crea_hud, carica_hud } from "../partita.js";
 
 
@@ -68,8 +68,7 @@ function create(s) {
     crea_sfondobanca(s);
     crea_mortebanca(s, ss_morte, terreno, Y_TERRENO);
     crea_camera(s);
-    crea_piattaformamobile(s, X_PIATTAFORMAMOBILE, Y_PIATTAFORMAMOBILE);
-    crea_piuma(s, X_PIUMA, Y_PIUMA);
+    crea_piattaformamobile(s, [1800, 1200, 1200], [900, 985, 450], [img_mobile1, img_mobile2, img_mobile3]);    crea_piuma(s, X_PIUMA, Y_PIUMA);
     crea_item(s, X_ITEM, Y_ITEM);
     crea_hud(s);
     crea_blocco(s, X_BLOCCO, Y_BLOCCO);

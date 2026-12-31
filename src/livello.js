@@ -185,7 +185,9 @@ export let img_vetro;
 export let img_iconaitem;
 export let img_pedana;
 export let img_portabanca
-
+export let img_mobile1;
+export let img_mobile2;
+export let img_mobile3;
 
 export function crea_layer(s, img) {
     let layer = PP.assets.tilesprite.add(s, img, 0,0, LARGHEZZA, ALTEZZA, 0, 0);
@@ -463,19 +465,24 @@ export function crea_piattaforma(s, x_piattaforma, y_piattaforma) {
     }
 }
 
-export function crea_piattaformamobile (s, x_piattaformamobile, y_piattaformamobile) {
-      piattaformamobile = [];
-  y_partenza = y_piattaformamobile;
-  for (let i = 0; i < y_piattaformamobile.length; i++) {
-    let b = PP.assets.image.add (s, img_pedanamobile,
-      x_piattaformamobile[i], y_piattaformamobile[i], 0.5, 0.5);
-    PP.physics.add(s, b, PP.physics.type.DYNAMIC);
-    PP.physics.set_allow_gravity(b, false);
-    PP.physics.set_immovable(b, true);
-    PP.physics.set_velocity_y(b, VEL_PIATTAFORMA[i]);
-    PP.physics.add_collider(s, morte, b);
-    piattaformamobile.push(b);
-  }
+export function crea_piattaformamobile(s, x_piattaformamobile, y_piattaformamobile, immagini = []) {  
+    piattaformamobile = [];
+    y_partenza = y_piattaformamobile;
+    for (let i = 0; i < y_piattaformamobile.length; i++) {
+        let b = PP.assets.image.add(s, immagini[i] ?? img_pedanamobile,   
+            x_piattaformamobile[i], y_piattaformamobile[i], 0.5, 0.5);
+
+        if (immagini[i]) {              
+        b.geometry.scale_x = 2.1;
+        b.geometry.scale_y = 2.1;
+}
+        PP.physics.add(s, b, PP.physics.type.DYNAMIC);
+        PP.physics.set_allow_gravity(b, false);
+        PP.physics.set_immovable(b, true);
+        PP.physics.set_velocity_y(b, VEL_PIATTAFORMA[i]);
+        PP.physics.add_collider(s, morte, b);
+        piattaformamobile.push(b);
+    }
 }
 
  export function crea_piattaformamobilex (s, x_piattaformamobilex, y_piattaformamobilex) {
@@ -929,6 +936,9 @@ export function carica_livellobanca(s) {
     img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile21.png");
     ss_leva = PP.assets.sprite.load_spritesheet(s, "assets/images/leva_spritesheet.png", 45, 60);
     img_portabanca = PP.assets.image.load(s, "assets/images/porta_banca.png");
+    img_mobile1 = PP.assets.image.load(s, "assets/images/pedana_banca2.png");
+    img_mobile2 = PP.assets.image.load(s, "assets/images/pedana_banca1.png");
+    img_mobile3 = PP.assets.image.load(s, "assets/images/pedana_banca3.png");
 }
 
 export function crea_camera(s) {
