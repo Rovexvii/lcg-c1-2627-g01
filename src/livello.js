@@ -834,34 +834,7 @@ export function muovi_goccia(s) {
         }
     }
 }
-/*
-export function muovi_goccia2(s) {
-    let tempo_attuale = PP.timers.get_time(s);
 
-    for (let i = 0; i < goccia2.length; i++) {
-        let h = goccia2[i];
-
-        if (goccia2_attiva[i] === false &&
-            tempo_attuale >= tempo_goccia2[i]) {
-
-            h.geometry.y = posizione_goccia2[i];
-            h.visibility.alpha = 1;
-            goccia2_attiva[i] = true;
-
-            tempo_goccia2[i] += CICLO_ACQUA;
-        }
-
-        if (goccia2_attiva[i] === true) {
-            h.geometry.y += VEL_GOCCIA / 60;
-
-            if (h.geometry.y > Y_TERRENO + 200) {
-                h.visibility.alpha = 0;
-                goccia2_attiva[i] = false;
-            }
-        }
-    }
-}
-*/
 
 export function crea_acqua(s, x_acqua, y_acqua) {
     acqua = [];
@@ -879,37 +852,7 @@ export function crea_acqua(s, x_acqua, y_acqua) {
 
     tempo_inizio_acqua = PP.timers.get_time(s);
 }
-/*
-export function crea_acqua2(s, x_acqua, y_acqua) {
-    acqua2 = []
-     for (let i = 0; i < x_acqua.length; i++) {
-        let t = PP.assets.sprite.add(s, ss_acqua2, x_acqua[i], y_acqua[i], 0.5, 0.5);
-        acqua2.push(t);
 
-        t.geometry.scale_x = 1.5;
-        t.geometry.scale_y = 1.5;
-
-    PP.assets.sprite.animation_add(t, "movimento", 0, 7, 4, -1);
-    t.visibility.alpha = 0;
-    
-    }
-}
-
-export function avvia_acqua2(s) {
-    let tempo_attuale = PP.timers.get_time(s);
-
-    if (acqua2_avviata === false &&
-        tempo_attuale >= tempo_inizio_acqua + RITARDO_ACQUA2) {
-
-        for (let i = 0; i < acqua2.length; i++) {
-            PP.assets.sprite.animation_play(acqua2[i], "movimento");
-            acqua2[i].visibility.alpha = 1;
-        }
-
-        acqua2_avviata = true;
-    }
-}
-*/
 export function png_cantiere(s, x, y) {
      png_c = PP.assets.image.add(s, img_png_cantiere, x, y, 0.5, 0.5);
 }
