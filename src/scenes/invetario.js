@@ -40,9 +40,7 @@ function preload(s) {
 function create(s) {
     PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 2, LARGHEZZA, ALTEZZA, NERO, 0.7);
     PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 2, L_INVENTARIO, A_INVENTARIO, NERO,1);
-    PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 3, L_TESTO, A_TESTO, GRIGIO, 1);
-    PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA / 2, L_TESTO, A_TESTO, GRIGIO, 1);
-    PP.shapes.rectangle_add(s, LARGHEZZA / 2, ALTEZZA * 2 / 3, L_TESTO, A_TESTO, GRIGIO, 1);
+   
     for (let i = 0; i < ID_INDIZI.length; i++) {
         if (item_raccolti.indexOf(ID_INDIZI[i]) !== -1) {
             PP.assets.image.add(s, img_indizi[i], LARGHEZZA / 2, Y_INDIZI[i], 0.5, 0.5);
