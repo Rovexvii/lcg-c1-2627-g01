@@ -19,7 +19,6 @@ const L_BOTTONE = 80;
 const TASTO_INVENTARIO = PP.key_codes.I;
 
 let bottone_chiudi;
-let testo_chiudi;
 
 let img_bottonechiudi;
 

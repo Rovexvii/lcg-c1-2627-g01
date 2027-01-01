@@ -9,7 +9,7 @@ const config = {
   canvas_id: "area_gioco",
   background_color: 0x111827,
   gravity_value: 2200,
-  debug_mode: true,
+  debug_mode: false,
 };
 
 function avvia() {

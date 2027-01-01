@@ -188,6 +188,7 @@ export let img_portabanca
 export let img_mobile1;
 export let img_mobile2;
 export let img_mobile3;
+export let img_indizio;
 
 export function crea_layer(s, img) {
     let layer = PP.assets.tilesprite.add(s, img, 0,0, LARGHEZZA, ALTEZZA, 0, 0);
@@ -274,7 +275,7 @@ function raccogli_item(s, morte, item) {
     if (item_raccolti.indexOf(id) === -1) {
         item_raccolti.push(id);
         item.visibility.alpha = 0;
-        nuovo_livello("indizio");
+        PP.scenes.start_overlay("indizio");
     }
 }
 
@@ -893,7 +894,7 @@ export function carica_livellocantiere(s) {
     img_palazzi = PP.assets.image.load(s, "assets/images/palazzi.png");
     img_cartello = PP.assets.image.load(s, "assets/images/cartellone_cantiere.png");
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
-
+    img_indizio = PP.assets.image.load(s, "assets/images/indizio_1.png");
 }
 
 export function carica_livellofogne(s) {
@@ -912,6 +913,7 @@ export function carica_livellofogne(s) {
     img_cassadoppia = PP.assets.image.load(s, "assets/images/cassadoppia.png");
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
     img_pedana = PP.assets.image.load(s, "assets/images/pedana.png");
+    img_indizio = PP.assets.image.load(s, "assets/images/indizio_2.png");
 
 
 
@@ -935,10 +937,11 @@ export function carica_livellobanca(s) {
     img_iconaitem = PP.assets.image.load(s, "assets/images/icona_item.png");
     img_pedanamobile = PP.assets.image.load(s, "assets/images/Pedana_mobile21.png");
     ss_leva = PP.assets.sprite.load_spritesheet(s, "assets/images/leva_spritesheet.png", 45, 60);
-    img_portabanca = PP.assets.image.load(s, "assets/images/porta_banca.png");
+    img_portabanca = PP.assets.image.load(s, "assets/images/porta_banca2.png");
     img_mobile1 = PP.assets.image.load(s, "assets/images/pedana_banca2.png");
     img_mobile2 = PP.assets.image.load(s, "assets/images/pedana_banca1.png");
     img_mobile3 = PP.assets.image.load(s, "assets/images/pedana_banca3.png");
+    img_indizio = PP.assets.image.load(s, "assets/images/indizio_3.png");
 }
 
 export function crea_camera(s) {

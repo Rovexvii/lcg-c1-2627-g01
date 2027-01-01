@@ -24,8 +24,8 @@ const LETTERE = [
 
 
 const SCENA_FINALE_ERRATO = "finale_errato";
-const SCENA_FINALE_GUIDO = "finale_guido";
-const SCENA_FINALE_GAETANO = "finale_guidogaetano";
+const SCENA_FINALE_GUIDO = "finale_incompleto";
+const SCENA_FINALE_GAETANO = "finale_incompleto";
 const SCENA_FINALE_COMPLETO = "finale_completo";
 
 
